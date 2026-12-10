@@ -305,6 +305,11 @@
     "optOutUrl": "https://cocofinder.net/remove-my-info"
   },
   {
+    "company": "Cognism",
+    "domain": "cognism.com",
+    "optOutUrl": "https://www.cognism.com/en/privacy-policy"
+  },
+  {
     "company": "Arrests.org (1337 Services LLC)",
     "domain": "coloradoarrests.org",
     "optOutUrl": "https://www.coloradoarrests.org/request-portal"

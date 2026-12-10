@@ -1,18 +1,12 @@
 @echo off
 cd /d "%~dp0"
-where py >nul 2>&1
+py -3 -c "import sys, tkinter; sys.exit(sys.version_info < (3, 10))"
 if errorlevel 1 (
- echo Install Python 3 from https://www.python.org/downloads/windows/ then run this again.
+ echo Install Python 3.10 or newer with the Python launcher and Tcl/Tk.
+ echo Download from https://www.python.org/downloads/windows/
  pause
  exit /b 1
 )
-py -3 -m venv .venv || goto fail
-.venv\Scripts\python.exe -m pip install -r requirements.txt || goto fail
-.venv\Scripts\python.exe -m playwright install chromium || goto fail
-echo Setup complete. Double-click launch.bat.
+echo Python and Tkinter are ready. Double-click launch.bat.
 pause
 exit /b 0
-:fail
-echo Setup failed. See error above.
-pause
-exit /b 1
