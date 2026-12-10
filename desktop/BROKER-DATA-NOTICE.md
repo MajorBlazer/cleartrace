@@ -1,0 +1,1 @@
+Broker directory adapted from PersProtect (https://persprotect.com), https://github.com/Persprotect/data-broker-opt-out-list, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Source blob 4f8a9d667767c11c2d462a7158cbada4e1f0abad. Changes: retained company, domain and HTTPS opt-out URL only; excluded non-HTTPS entries. Links not independently verified. No personal data.
