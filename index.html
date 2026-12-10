@@ -1,1 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>ClearTrace — Browser test</title><style>body{background:#101820;color:#eef5f5;font:17px system-ui;margin:0}main{max-width:560px;margin:40px auto;padding:24px}button{background:#a7e4d0;color:#102820;border:0;border-radius:12px;padding:16px;font:inherit}pre{white-space:pre-wrap;line-height:1.7;background:#202d36;padding:16px;border-radius:12px}</style></head><body><main><h1>ClearTrace</h1><p>Private development · Browser compatibility test</p><p>No personal information is needed. This test does not send or save data.</p><button id="run">Run browser test</button><pre id="result" aria-live="polite">Waiting for test.</pre></main><script>document.getElementById('run').addEventListener('click',async()=>{const out=document.getElementById('result');out.textContent='JavaScript: PASS\nSecure context: '+(isSecureContext?'PASS':'FAIL');try{const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));const input=new TextEncoder().encode('ClearTrace test');const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,input);const decoded=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,encrypted));out.textContent+='\nEncryption round trip: '+(decoded==='ClearTrace test'?'PASS':'FAIL')}catch(e){out.textContent+='\nEncryption: FAIL ('+e.name+')'}});</script></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>ClearTrace — Discovery</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--panel:#1a2630;--line:#34434d;--ink:#edf5f4;--muted:#adc0c3;--accent:#a7e4d0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:28px 18px 64px}h1{font-size:2.4rem;letter-spacing:-.05em;margin:6px 0}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:0}p{margin:8px 0 14px}.muted,small{color:var(--muted)}.tag{font-size:.8rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}section,details{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px;margin:16px 0}label{display:block;margin:12px 0 5px}input,select,button,a.button{font:inherit;border-radius:10px;padding:12px;min-height:46px}input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line)}button,a.button{background:var(--accent);color:#102820;border:0;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}button.secondary,a.secondary{background:transparent;color:var(--accent);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.source{border-top:1px solid var(--line);padding:15px 0}.source:last-child{padding-bottom:0}.source select{margin-top:8px}a{color:var(--accent)}pre{white-space:pre-wrap;color:var(--muted)}summary{cursor:pointer}.notice{border-left:3px solid var(--accent);padding-left:12px}footer{font-size:.85rem;color:var(--muted)}[hidden]{display:none!important}
+</style></head><body><main>
+<header><div class="tag">Open development · v0.1</div><h1>ClearTrace</h1><p>Find your digital footprint. Remove it at the source.</p></header>
+<section><h2>01 · Discover</h2><p class="muted">Search for yourself or someone you are authorized to help. Start with a public name or username. No address, date of birth, ID or account needed.</p>
+<label for="seed">Public name or username</label><input id="seed" type="text" maxlength="120" placeholder="Example: Sample Person" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<label for="engine">Search provider</label><select id="engine"><option value="ddg">DuckDuckGo</option><option value="google">Google</option></select>
+<p class="notice"><small>Searches open in a new tab and send the entered search term to the chosen provider. ClearTrace does not fetch or store search results. Your browser and external sites may retain activity. Use private browsing if appropriate.</small></p>
+<div class="actions"><button id="general" disabled>Search the web</button><button id="clear" class="secondary">Clear session</button></div><p id="message" role="status" class="muted"></p></section>
+<section><h2>02 · Review and remove</h2><p class="muted">Open a source search, review the results yourself, and confirm that a listing belongs to the person you are helping before requesting removal. These are search shortcuts, not confirmed matches.</p><div id="sources"></div></section>
+<section><h2>03 · Remove search results</h2><p>Remove information from the original website first when possible. Search-result removal does not delete the original record.</p><div class="actions"><a class="button secondary" href="https://support.google.com/websearch/answer/9673730" target="_blank" rel="noopener noreferrer">Google removal guidance</a><a class="button secondary" href="https://support.google.com/websearch/contact/content_removal_form" target="_blank" rel="noopener noreferrer">Google request form</a></div></section>
+<section><h2>04 · Recheck</h2><p id="counts" aria-live="polite">No sources reviewed.</p><p class="muted">Status is manual and lasts only for this open page. Revisit the original source to verify removal. No background monitoring or automatic submissions in this release.</p></section>
+<details><summary>Privacy and limitations</summary><p>No accounts, database, cookies set by this application, local storage, analytics, third-party scripts or background network requests. The host may log visits. External providers have their own privacy practices. The app cannot erase browser history or guarantee removal. Do not enter confidential information.</p><p>Opt-out links are starting points; some brokers may block access or change their procedures. Complete any necessary verification directly with the source.</p></details>
+<details><summary>Browser compatibility test</summary><button id="run">Run browser test</button><pre id="result" aria-live="polite">Waiting for test.</pre></details>
+<footer><a href="https://github.com/MajorBlazer/cleartrace" target="_blank" rel="noopener noreferrer">View source on GitHub</a> · Guided discovery prototype</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const seed=$('seed'),engine=$('engine'),message=$('message');
+const sources=[
+ {name:'Spokeo',domain:'spokeo.com',opt:'https://www.spokeo.com/optout'},
+ {name:'Whitepages',domain:'whitepages.com',opt:'https://www.whitepages.com/suppression-requests'},
+ {name:'FastPeopleSearch',domain:'fastpeoplesearch.com',opt:'https://www.fastpeoplesearch.com/removal'},
+ {name:'PeopleConnect / TruthFinder',domain:'truthfinder.com',opt:'https://suppression.peopleconnect.us/'},
+ {name:'PeopleConnect / Intelius',domain:'intelius.com',opt:'https://suppression.peopleconnect.us/'}
+];
+const searchButtons=[],statuses=[];
+const options=['Not reviewed','No match found','Match confirmed','Removal requested','Removal verified'];
+function search(domain){
+ const term=seed.value.trim().replace(/"/g,'');
+ if(!term){message.textContent='Enter a public name or username first.';return;}
+ const query='"'+term+'"'+(domain?' site:'+domain:'');
+ const base=engine.value==='google'?'https://www.google.com/search?q=':'https://duckduckgo.com/?q=';
+ window.open(base+encodeURIComponent(query),'_blank','noopener,noreferrer');
+ message.textContent='Search opened externally. Return here after reviewing it.';
+}
+function update(){const counts=options.map(o=>statuses.filter(s=>s.value===o).length);$('counts').textContent=counts[0]===sources.length?'No sources reviewed.':options.slice(1).map((o,i)=>o+': '+counts[i+1]).join(' · ');}
+for(const s of sources){
+ const row=document.createElement('div');row.className='source';
+ const heading=document.createElement('h3');heading.textContent=s.name;row.append(heading);
+ const actions=document.createElement('div');actions.className='actions';
+ const btn=document.createElement('button');btn.textContent='Search source';btn.disabled=true;btn.addEventListener('click',()=>search(s.domain));searchButtons.push(btn);actions.append(btn);
+ const opt=document.createElement('a');opt.className='button secondary';opt.href=s.opt;opt.target='_blank';opt.rel='noopener noreferrer';opt.textContent='Opt-out page';actions.append(opt);row.append(actions);
+ const label=document.createElement('label');label.textContent='Review status';const select=document.createElement('select');select.setAttribute('aria-label',s.name+' review status');for(const o of options){const option=document.createElement('option');option.textContent=o;option.value=o;select.append(option);}select.addEventListener('change',update);statuses.push(select);label.append(select);row.append(label);$('sources').append(row);
+}
+function sync(){const disabled=!seed.value.trim();$('general').disabled=disabled;for(const b of searchButtons)b.disabled=disabled;}
+function clearSession(){seed.value='';engine.selectedIndex=0;for(const s of statuses)s.selectedIndex=0;message.textContent='';sync();update();}
+seed.addEventListener('input',sync);seed.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search();}});
+$('general').addEventListener('click',()=>search());$('clear').addEventListener('click',()=>{clearSession();message.textContent='Session cleared from this page.';});
+window.addEventListener('pagehide',clearSession);window.addEventListener('pageshow',e=>{if(e.persisted)clearSession();else sync();});
+$('run').addEventListener('click',async()=>{const out=$('result');out.textContent='JavaScript: PASS\nSecure context: '+(isSecureContext?'PASS':'FAIL');try{const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));const input=new TextEncoder().encode('ClearTrace test');const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,input);const decoded=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,encrypted));out.textContent+='\nEncryption round trip: '+(decoded==='ClearTrace test'?'PASS':'FAIL')}catch(e){out.textContent+='\nEncryption: FAIL ('+e.name+')'}});
+clearSession();
+</script></body></html>
