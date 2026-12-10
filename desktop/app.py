@@ -1,6 +1,10 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
 from pathlib import Path
+from contextlib import closing, contextmanager
+from datetime import date
+import os
+import sqlite3
 from urllib.parse import urlencode, urlparse
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -17,13 +21,13 @@ style = ttk.Style(root)
 style.theme_use("clam")
 style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202020", rowheight=26)
 style.map("Treeview", background=[("selected", "#245a81")], foreground=[("selected", "#ffffff")])
-root.title("ClearTrace Desktop v0.10")
+root.title("ClearTrace Desktop v0.11")
 root.geometry("1000x780")
 root.minsize(740, 570)
 frame = ttk.Frame(root, padding=18)
 frame.pack(fill="both", expand=True)
 ttk.Label(frame, text="ClearTrace — discovery and removal", font=("Segoe UI", 20)).pack(anchor="w")
-ttk.Label(frame, text="Authorized household searches only. Search terms go to your selected search provider.\nNo saved profiles or reports. Browser and external sites may retain activity.").pack(anchor="w", pady=8)
+ttk.Label(frame, text="Authorized household searches only. Search terms go to your selected search provider.\nThe Removal Tracker saves entries you add on this PC. Browser and external sites may retain activity.").pack(anchor="w", pady=8)
 search_fields = ttk.Frame(frame)
 search_fields.pack(fill="x", pady=(0, 6))
 for column in range(3):
@@ -386,6 +390,13 @@ def review_matches():
     ttk.Button(panel, text="Open listing", command=lambda: open_url(current[2])).pack(side="left", padx=3)
     ttk.Button(panel, text="That's me", command=lambda: decide(True)).pack(side="left", padx=3)
     ttk.Button(panel, text="Not me", command=lambda: decide(False)).pack(side="left", padx=3)
+    def track_listing():
+        index, _, _ = review_queue[current]
+        edit_case(window, broker_name=broker_case(index)[0], listing=current[2])
+        if window.winfo_exists():
+            window.grab_set()
+
+    ttk.Button(panel, text="Track listing", command=track_listing).pack(side="left", padx=3)
     ttk.Button(panel, text="Skip for now", command=advance).pack(side="left", padx=3)
     advance()
 
@@ -422,6 +433,233 @@ def optout():
     i=selected()
     if i is not None:
         open_url(DATA[i]["optOutUrl"])
+TRACKER_GROUP = {
+    "intelius.com", "instantcheckmate.com", "truthfinder.com", "ussearch.com",
+}
+TRACKER_STAGES = ("Ready to request", "Awaiting email verification", "Removal requested", "Removal verified")
+TRACKER_ACTION = {
+    "Ready to request": "Open the opt-out page and submit the request.",
+    "Awaiting email verification": "Find the broker's verification email and follow its link.",
+    "Removal requested": "Check the original listing after the broker has processed the request.",
+    "Removal verified": "No action due.",
+}
+tracker_window = None
+
+
+def broker_case(index):
+    broker = DATA[index]
+    domain = broker["domain"].strip().lower()
+    if domain in TRACKER_GROUP:
+        return "PeopleConnect (name-search reports)", "https://suppression.peopleconnect.us/"
+    return f'{broker["company"]} ({domain})', broker.get("optOutUrl", "")
+
+
+@contextmanager
+def tracker_db():
+    directory = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "ClearTrace"
+    directory.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(directory / "removals.sqlite3")) as db, db:
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS removal_cases (
+                id INTEGER PRIMARY KEY,
+                person TEXT NOT NULL,
+                broker TEXT NOT NULL,
+                listing TEXT NOT NULL,
+                optout TEXT NOT NULL,
+                stage TEXT NOT NULL,
+                requested TEXT NOT NULL,
+                UNIQUE (person, broker, listing)
+            )
+        """)
+        yield db
+
+
+
+def save_case(case_id, person, broker, listing, optout, stage):
+    with tracker_db() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if case_id is None:
+            record = db.execute(
+                "SELECT id, requested FROM removal_cases WHERE person = ? AND broker = ? AND listing = ?",
+                (person, broker, listing),
+            ).fetchone()
+        else:
+            record = db.execute("SELECT id, requested FROM removal_cases WHERE id = ?", (case_id,)).fetchone()
+        requested = record[1] if record else ""
+        if not requested and stage != TRACKER_STAGES[0]:
+            requested = date.today().isoformat()
+        if record:
+            db.execute(
+                "UPDATE removal_cases SET person=?, broker=?, listing=?, optout=?, stage=?, requested=? WHERE id=?",
+                (person, broker, listing, optout, stage, requested, record[0]),
+            )
+        else:
+            db.execute(
+                "INSERT INTO removal_cases (person, broker, listing, optout, stage, requested) VALUES (?,?,?,?,?,?)",
+                (person, broker, listing, optout, stage, requested),
+            )
+
+
+def edit_case(parent, *, broker_name="", listing="", stage="", existing=None):
+    brokers = dict(broker_case(index) for index in range(len(DATA)))
+    if existing:
+        case_id, person, broker_name, listing, optout, stage, _ = existing
+        brokers.setdefault(broker_name, optout)
+    else:
+        case_id, person = None, ""
+
+    class CaseDialog(simpledialog.Dialog):
+        def body(self, master):
+            self.person = ttk.Entry(master, width=48)
+            self.person.insert(0, person)
+            self.broker = ttk.Combobox(
+                master, values=sorted(brokers, key=str.casefold), width=46,
+            )
+            self.broker.set(broker_name)
+            self.listing = ttk.Entry(master, width=48)
+            self.listing.insert(0, listing)
+            self.stage = ttk.Combobox(master, values=TRACKER_STAGES, state="readonly", width=46)
+            self.stage.set(stage if stage in TRACKER_STAGES else TRACKER_STAGES[0])
+            for row, (label, widget) in enumerate((
+                ("Person (a nickname works)", self.person), ("Broker", self.broker),
+                ("Original listing link (optional)", self.listing), ("Status", self.stage),
+            )):
+                ttk.Label(master, text=label).grid(row=row, column=0, sticky="w", padx=6, pady=4)
+                widget.grid(row=row, column=1, sticky="ew", padx=6, pady=4)
+            ttk.Label(master, text="Saved on this PC. The listing link may contain personal details.").grid(
+                row=4, column=0, columnspan=2, sticky="w", padx=6, pady=6,
+            )
+            return self.person
+
+        def validate(self):
+            alias = self.person.get().strip()
+            broker = self.broker.get().strip()
+            url = self.listing.get().strip()
+            if not alias or broker not in brokers:
+                messagebox.showerror("Track removal", "Enter a person and pick a broker from the list.", parent=self)
+                return False
+            if url:
+                try:
+                    parsed = urlparse(url)
+                    valid_url = parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password
+                except ValueError:
+                    valid_url = False
+                if not valid_url:
+                    messagebox.showerror("Track removal", "Enter an HTTPS listing link or leave it blank.", parent=self)
+                    return False
+            try:
+                save_case(case_id, alias, broker, url, brokers[broker], self.stage.get())
+            except (OSError, sqlite3.Error):
+                messagebox.showerror("Track removal", "Could not save this entry. Check for an existing matching entry or try again.", parent=self)
+                return False
+            return True
+
+    CaseDialog(parent, title="Track removal")
+
+
+def open_tracker():
+    global tracker_window
+    if tracker_window and tracker_window.winfo_exists():
+        tracker_window.lift()
+        return
+    window = tracker_window = tk.Toplevel(root)
+    window.title("ClearTrace | Removal Tracker")
+    window.geometry("930x410")
+    panel = ttk.Frame(window, padding=12)
+    panel.pack(fill="both", expand=True)
+    grid = ttk.Treeview(panel, columns=("person", "broker", "stage", "date"), show="headings", selectmode="browse")
+    for column, label, width in (
+        ("person", "Person", 120), ("broker", "Broker", 310),
+        ("stage", "Status", 220), ("date", "First requested", 120),
+    ):
+        grid.heading(column, text=label)
+        grid.column(column, width=width)
+    grid.pack(fill="both", expand=True)
+    next_action = tk.StringVar(value="Select an entry to see what to do next.")
+    ttk.Label(panel, textvariable=next_action).pack(anchor="w", pady=8)
+    buttons = ttk.Frame(panel)
+    buttons.pack(fill="x")
+    cases = {}
+
+    def load_cases():
+        try:
+            with tracker_db() as db:
+                rows = db.execute(
+                    "SELECT id, person, broker, listing, optout, stage, requested FROM removal_cases "
+                    "ORDER BY stage = 'Removal verified', id DESC"
+                ).fetchall()
+        except (OSError, sqlite3.Error):
+            messagebox.showerror("Removal Tracker", "Could not read the tracker on this PC.", parent=window)
+            return
+        previous = grid.selection()
+        cases.clear()
+        grid.delete(*grid.get_children())
+        for row in rows:
+            case_id, person, broker, _, _, stage, requested = row
+            cases[str(case_id)] = row
+            grid.insert("", "end", iid=str(case_id), values=(person, broker, stage, requested))
+        if previous and previous[0] in cases:
+            grid.selection_set(previous[0])
+        show_action()
+
+    def chosen_case():
+        ids = grid.selection()
+        return cases.get(ids[0]) if ids else None
+
+    def show_action(event=None):
+        row = chosen_case()
+        next_action.set(TRACKER_ACTION[row[5]] if row else "Select an entry to see what to do next.")
+
+    def add():
+        edit_case(window)
+        load_cases()
+
+    def edit():
+        row = chosen_case()
+        if row:
+            edit_case(window, existing=row)
+            load_cases()
+
+    def visit(column):
+        row = chosen_case()
+        if row and row[column]:
+            open_url(row[column])
+        elif row:
+            messagebox.showinfo("Removal Tracker", "This entry has no link for that action.", parent=window)
+
+    def forget():
+        row = chosen_case()
+        if not row or not messagebox.askyesno(
+            "Remove tracker entry", "Remove this entry from the local tracker?", parent=window,
+        ):
+            return
+        try:
+            with tracker_db() as db:
+                db.execute("DELETE FROM removal_cases WHERE id = ?", (row[0],))
+        except (OSError, sqlite3.Error):
+            messagebox.showerror("Removal Tracker", "Could not remove the entry.", parent=window)
+        load_cases()
+
+    ttk.Button(buttons, text="Remove tracker entry", command=forget).pack(side="right", padx=3)
+    ttk.Button(buttons, text="Add entry", command=add).pack(side="left", padx=3)
+    ttk.Button(buttons, text="Edit / change status", command=edit).pack(side="left", padx=3)
+    ttk.Button(buttons, text="Open original listing", command=lambda: visit(3)).pack(side="left", padx=3)
+    ttk.Button(buttons, text="Open opt-out page", command=lambda: visit(4)).pack(side="left", padx=3)
+    grid.bind("<<TreeviewSelect>>", show_action)
+    grid.bind("<Double-1>", lambda event: edit())
+    window.bind("<FocusIn>", lambda event: load_cases() if event.widget == window else None)
+    load_cases()
+
+
+def track_selected():
+    index = selected()
+    if index is None:
+        open_tracker()
+        return
+    edit_case(root, broker_name=broker_case(index)[0], stage=states.get(index, ""))
+    open_tracker()
+
+
 def reset():
     global brave_key, session_generation
     session_generation += 1
@@ -443,6 +681,8 @@ actions=ttk.Frame(frame)
 actions.pack(fill="x",pady=8)
 ttk.Button(actions,text="Search / recheck selected",command=search).pack(side="left",padx=3)
 ttk.Button(actions,text="Open opt-out page",command=optout).pack(side="left",padx=3)
+ttk.Button(actions,text="Track selected",command=track_selected).pack(side="left",padx=3)
+ttk.Button(actions,text="Removal Tracker",command=open_tracker).pack(side="left",padx=3)
 ttk.Button(actions,text="Clear session",command=reset).pack(side="right",padx=3)
 brave_actions = ttk.Frame(frame)
 brave_actions.pack(fill="x", pady=(0, 8))
