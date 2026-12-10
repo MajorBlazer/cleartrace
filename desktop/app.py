@@ -5,8 +5,7 @@ from urllib.parse import urlencode, urlparse
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from queue import Empty, Queue
-from threading import Thread
-from time import sleep
+from threading import Event, Thread
 import json
 import re
 import webbrowser
@@ -18,7 +17,7 @@ style = ttk.Style(root)
 style.theme_use("clam")
 style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202020", rowheight=26)
 style.map("Treeview", background=[("selected", "#245a81")], foreground=[("selected", "#ffffff")])
-root.title("ClearTrace Desktop v0.6")
+root.title("ClearTrace Desktop v0.7")
 root.geometry("920x720")
 root.minsize(650, 480)
 frame = ttk.Frame(root, padding=18)
@@ -170,11 +169,11 @@ def run_brave(query):
     root.after(100, show_results)
 
 
-BATCH_LIMIT = 10
 searched_brokers = set()
 review_queue = {}
 dismissed_matches = set()
 batch_busy = False
+stop_scan = Event()
 session_generation = 0
 batch_status = tk.StringVar()
 
@@ -198,11 +197,16 @@ def scan_brokers():
         if re.fullmatch(r"[a-z0-9.-]+", domain):
             candidates.append((index, domain))
             domains.add(domain)
-        if len(candidates) >= BATCH_LIMIT:
-            break
     if not candidates:
         messagebox.showinfo("Batch search", "No unsearched brokers in this view for this name.", parent=root)
         return
+    limit = simpledialog.askinteger(
+        "Search Brokers", f"How many of the {len(candidates)} remaining domains should ClearTrace search?",
+        minvalue=1, maxvalue=len(candidates), initialvalue=min(25, len(candidates)), parent=root,
+    )
+    if limit is None:
+        return
+    candidates = candidates[:limit]
     if not brave_key:
         connect_brave()
     if not brave_key or not messagebox.askokcancel(
@@ -213,6 +217,8 @@ def scan_brokers():
         return
 
     batch_busy = True
+    stop_scan.clear()
+    stop_button.state(["!disabled"])
     batch_status.set(f"Searching 0 of {len(candidates)} brokers...")
     updates = Queue()
     generation = session_generation
@@ -220,9 +226,9 @@ def scan_brokers():
     def worker(key):
         try:
             for offset, (index, domain) in enumerate(candidates):
-                if offset:
-                    sleep(1)
-                if generation != session_generation:
+                if offset and stop_scan.wait(1):
+                    break
+                if stop_scan.is_set():
                     break
                 query = f'"{term}" site:{domain}'
                 updates.put(("results", index, domain, fetch_brave(key, query)))
@@ -233,15 +239,22 @@ def scan_brokers():
         finally:
             updates.put(("done",))
 
+    completed = 0
+
     def apply_updates():
+        nonlocal completed
         global batch_busy
         try:
             while True:
                 event, *payload = updates.get_nowait()
                 if event == "done":
                     batch_busy = False
+                    stop_button.state(["disabled"])
                     if generation == session_generation:
-                        batch_status.set(f"{len(review_queue)} possible listings ready to review.")
+                        batch_status.set(
+                            f"Searched {completed} of {len(candidates)} domains. "
+                            f"{len(review_queue)} possible listings ready to review."
+                        )
                     return
                 if generation != session_generation:
                     continue
@@ -267,7 +280,11 @@ def scan_brokers():
                     if match not in dismissed_matches:
                         review_queue.setdefault(match, (index, term, result.get("title") or url))
                 searched_brokers.add((term.casefold(), domain))
-                batch_status.set(f"Searching brokers... {len(review_queue)} possible listings queued.")
+                completed += 1
+                batch_status.set(
+                    f"Searched {completed} of {len(candidates)} domains. "
+                    f"{len(review_queue)} possible listings queued."
+                )
         except Empty:
             root.after(100, apply_updates)
 
@@ -343,6 +360,7 @@ def optout():
 def reset():
     global brave_key, session_generation
     session_generation += 1
+    stop_scan.set()
     searched_brokers.clear()
     review_queue.clear()
     dismissed_matches.clear()
@@ -363,8 +381,10 @@ brave_actions = ttk.Frame(frame)
 brave_actions.pack(fill="x", pady=(0, 8))
 ttk.Button(brave_actions, textvariable=brave_button_label, command=connect_brave).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Test Brave Search", command=lambda: run_brave("Greenville SC")).pack(side="left", padx=3)
-ttk.Button(brave_actions, text="Search Next 10 Brokers", command=scan_brokers).pack(side="left", padx=3)
+ttk.Button(brave_actions, text="Search Brokers", command=scan_brokers).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Review Matches", command=review_matches).pack(side="left", padx=3)
+stop_button = ttk.Button(brave_actions, text="Stop Search", command=stop_scan.set, state="disabled")
+stop_button.pack(side="left", padx=3)
 ttk.Label(frame, textvariable=batch_status).pack(anchor="w")
 review=ttk.Frame(frame)
 review.pack(fill="x")
@@ -375,6 +395,6 @@ combo.bind("<<ComboboxSelected>>",save_status)
 table.bind("<<TreeviewSelect>>",sync)
 filterbox.bind("<KeyRelease>",refresh)
 ttk.Label(frame,textvariable=summary).pack(anchor="w",pady=8)
-ttk.Label(frame,text="PersProtect directory (CC BY 4.0). Links unverified. No automated scanning or removal.").pack(anchor="w")
+ttk.Label(frame,text="PersProtect directory (CC BY 4.0). Opt-out links are unverified. Removal requests are manual.").pack(anchor="w")
 refresh()
 root.mainloop()
