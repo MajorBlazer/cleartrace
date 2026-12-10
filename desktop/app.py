@@ -17,7 +17,7 @@ style = ttk.Style(root)
 style.theme_use("clam")
 style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202020", rowheight=26)
 style.map("Treeview", background=[("selected", "#245a81")], foreground=[("selected", "#ffffff")])
-root.title("ClearTrace Desktop v0.9.1")
+root.title("ClearTrace Desktop v0.10")
 root.geometry("1000x780")
 root.minsize(740, 570)
 frame = ttk.Frame(root, padding=18)
@@ -142,7 +142,7 @@ def connect_brave():
         brave_button_label.set("Change Brave Key")
 
 
-def run_brave(query, *, connection_test=False):
+def run_brave(query, *, connection_test=False, web_search=False):
     global brave_busy
     if brave_busy or batch_busy:
         return
@@ -184,11 +184,14 @@ def run_brave(query, *, connection_test=False):
             return
 
         window = tk.Toplevel(root)
-        window.title("ClearTrace | Brave Search Results")
+        window.title("ClearTrace | Web Search Results" if web_search else "ClearTrace | Broker Search Results")
         window.geometry("720x320")
         panel = ttk.Frame(window, padding=12)
         panel.pack(fill="both", expand=True)
-        ttk.Label(panel, text=f"Brave returned {len(results)} results.").pack(anchor="w")
+        result_message = f"Brave returned {len(results)} links."
+        if web_search:
+            result_message += " Review each link to verify who it refers to."
+        ttk.Label(panel, text=result_message).pack(anchor="w")
         listing = tk.Listbox(panel)
         listing.pack(fill="both", expand=True, pady=8)
         for result in results:
@@ -387,6 +390,16 @@ def review_matches():
     advance()
 
 
+def search_web():
+    query = selected_search()
+    if query and messagebox.askokcancel(
+        "Search the web",
+        f"Send one search to Brave using your API plan?\n\n{query}",
+        parent=root,
+    ):
+        run_brave(query, web_search=True)
+
+
 def search():
     i=selected()
     if i is None:
@@ -435,6 +448,7 @@ brave_actions = ttk.Frame(frame)
 brave_actions.pack(fill="x", pady=(0, 8))
 ttk.Button(brave_actions, textvariable=brave_button_label, command=connect_brave).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Check Brave Connection", command=lambda: run_brave("Greenville SC", connection_test=True)).pack(side="left", padx=3)
+ttk.Button(brave_actions, text="Search Web", command=search_web).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Search Brokers", command=scan_brokers).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Review Matches", command=review_matches).pack(side="left", padx=3)
 stop_button = ttk.Button(brave_actions, text="Stop Search", command=stop_scan.set, state="disabled")
