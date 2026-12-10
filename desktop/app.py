@@ -17,16 +17,49 @@ style = ttk.Style(root)
 style.theme_use("clam")
 style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202020", rowheight=26)
 style.map("Treeview", background=[("selected", "#245a81")], foreground=[("selected", "#ffffff")])
-root.title("ClearTrace Desktop v0.8")
-root.geometry("920x720")
-root.minsize(650, 480)
+root.title("ClearTrace Desktop v0.9")
+root.geometry("1000x780")
+root.minsize(740, 570)
 frame = ttk.Frame(root, padding=18)
 frame.pack(fill="both", expand=True)
 ttk.Label(frame, text="ClearTrace — discovery and removal", font=("Segoe UI", 20)).pack(anchor="w")
 ttk.Label(frame, text="Authorized household searches only. Search terms go to your selected search provider.\nNo saved profiles or reports. Browser and external sites may retain activity.").pack(anchor="w", pady=8)
-ttk.Label(frame, text="Public name or username (optional until searching)").pack(anchor="w")
-seed = ttk.Entry(frame)
-seed.pack(fill="x", pady=4)
+search_fields = ttk.Frame(frame)
+search_fields.pack(fill="x", pady=(0, 6))
+for column in range(3):
+    search_fields.columnconfigure(column, weight=1)
+
+search_modes = ("Name and optional city", "Phone", "Address", "Email")
+search_mode = tk.StringVar(value=search_modes[0])
+fields = {}
+for label, row, column in (
+    ("Name or username", 0, 0), ("City / area (optional)", 0, 1), ("Phone", 0, 2),
+    ("Address", 2, 0), ("Email", 2, 1),
+):
+    ttk.Label(search_fields, text=label).grid(row=row, column=column, sticky="w", padx=(0, 8))
+    entry = ttk.Entry(search_fields)
+    entry.grid(row=row + 1, column=column, sticky="ew", padx=(0, 8), pady=(0, 4))
+    fields[label] = entry
+ttk.Label(search_fields, text="Search by").grid(row=2, column=2, sticky="w")
+ttk.Combobox(search_fields, textvariable=search_mode, values=search_modes, state="readonly").grid(
+    row=3, column=2, sticky="ew", padx=(0, 8), pady=(0, 4)
+)
+
+def selected_search():
+    mode = search_mode.get()
+    field = "Name or username" if mode == search_modes[0] else mode
+    value = " ".join(fields[field].get().replace('"', '').split())
+    if not value:
+        messagebox.showinfo("Search", f"Fill in the {field.lower()} field first.", parent=root)
+        fields[field].focus_set()
+        return ""
+    parts = [value]
+    if mode == search_modes[0]:
+        city = " ".join(fields["City / area (optional)"].get().replace('"', '').split())
+        if city:
+            parts.append(city)
+    return " ".join(f'"{part}"' for part in parts)
+
 ttk.Label(frame, text="Filter broker directory by company or domain").pack(anchor="w")
 filterbox = ttk.Entry(frame)
 filterbox.pack(fill="x", pady=4)
@@ -189,9 +222,8 @@ def scan_brokers():
     global batch_busy
     if batch_busy or brave_busy:
         return
-    term = seed.get().strip().replace('"', '')
+    term = selected_search()
     if not term:
-        messagebox.showinfo("Batch search", "Enter a public name or username first.", parent=root)
         return
 
     candidates = []
@@ -219,7 +251,8 @@ def scan_brokers():
         connect_brave()
     if not brave_key or not messagebox.askokcancel(
         "Search visible brokers",
-        f"Send {len(candidates)} searches for {term!r} to Brave using your API plan?",
+        f"Send {len(candidates)} searches to Brave using your API plan?\n\n"
+        f"Search terms: {term}\nEach request also includes the broker's domain.",
         parent=root,
     ):
         return
@@ -238,7 +271,7 @@ def scan_brokers():
                     break
                 if stop_scan.is_set():
                     break
-                query = f'"{term}" site:{domain}'
+                query = f'{term} site:{domain}'
                 updates.put(("results", index, domain, fetch_brave(key, query)))
         except HTTPError as exc:
             updates.put(("error", f"Brave returned HTTP {exc.code}. Completed searches are kept."))
@@ -352,17 +385,20 @@ def review_matches():
 
 def search():
     i=selected()
-    term=seed.get().strip().replace('"','')
-    if i is None or not term:
-        messagebox.showinfo("Search","Select a broker and enter a public name or username.")
+    if i is None:
+        messagebox.showinfo("Search", "Select a broker first.", parent=root)
+        return
+    term = selected_search()
+    if not term:
         return
     domain=DATA[i]["domain"].strip()
     if not re.fullmatch(r"[A-Za-z0-9.-]+",domain):
         messagebox.showerror("Invalid domain","This directory entry needs review.")
         return
-    query = '"' + term + '" site:' + domain
+    query = f'{term} site:{domain}'
     if brave_key:
-        run_brave(query)
+        if messagebox.askokcancel("Search with Brave", f"Send this search to Brave?\n\n{query}", parent=root):
+            run_brave(query)
     else:
         open_url("https://duckduckgo.com/?" + urlencode({"q": query}))
 def optout():
@@ -379,7 +415,9 @@ def reset():
     batch_status.set("")
     brave_key = ""
     brave_button_label.set("Connect Brave Key")
-    seed.delete(0,"end")
+    for entry in fields.values():
+        entry.delete(0, "end")
+    search_mode.set(search_modes[0])
     filterbox.delete(0,"end")
     states.clear()
     status.set(STATES[0])
