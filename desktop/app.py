@@ -83,4 +83,41 @@ def poll():
             output.insert("end", value + "\n\n")
     root.after(100, poll)
 poll()
+
+# Independent broker directory; no network calls until a user opens a link.
+def open_directory():
+    import json
+    from pathlib import Path
+    import webbrowser
+    from urllib.parse import urlparse
+    data = json.loads(Path(__file__).with_name("brokers.json").read_text(encoding="utf-8"))
+    win = tk.Toplevel(root)
+    win.title("ClearTrace — Broker directory")
+    win.geometry("720x480")
+    ttk.Label(win, text="Broker directory — verify links before sharing information").pack(pady=8)
+    query = ttk.Entry(win)
+    query.pack(fill="x", padx=12)
+    listing = tk.Listbox(win, exportselection=False)
+    listing.pack(fill="both", expand=True, padx=12, pady=8)
+    visible = []
+    def refresh(*args):
+        visible[:] = [r for r in data if query.get().lower() in (r["company"]+" "+r["domain"]).lower()]
+        listing.delete(0, "end")
+        for r in visible:
+            listing.insert("end", r["company"]+" — "+r["domain"])
+    def visit():
+        selected = listing.curselection()
+        if not selected:
+            return
+        url = visible[selected[0]]["optOutUrl"]
+        parsed = urlparse(url)
+        if parsed.scheme == "https" and parsed.hostname and not parsed.username and not parsed.password:
+            if messagebox.askyesno("Open external website", "Open this unverified directory link?\n"+url, parent=win):
+                webbrowser.open(url)
+    query.bind("<KeyRelease>", refresh)
+    ttk.Button(win, text="Open opt-out page", command=visit).pack(pady=8)
+    ttk.Label(win, text="Source: PersProtect (CC BY 4.0). No confirmed matches.").pack(pady=4)
+    refresh()
+
+ttk.Button(frame, text="Browse broker directory", command=open_directory).pack(anchor="w", pady=4)
 root.mainloop()
