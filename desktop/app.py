@@ -17,7 +17,7 @@ style = ttk.Style(root)
 style.theme_use("clam")
 style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202020", rowheight=26)
 style.map("Treeview", background=[("selected", "#245a81")], foreground=[("selected", "#ffffff")])
-root.title("ClearTrace Desktop v0.7")
+root.title("ClearTrace Desktop v0.8")
 root.geometry("920x720")
 root.minsize(650, 480)
 frame = ttk.Frame(root, padding=18)
@@ -169,6 +169,13 @@ def run_brave(query):
     root.after(100, show_results)
 
 
+PEOPLE_SEARCH_PRIORITY = {
+    domain: rank for rank, domain in enumerate((
+        "whitepages.com", "truepeoplesearch.com", "fastpeoplesearch.com",
+        "spokeo.com", "beenverified.com", "peoplefinders.com", "intelius.com",
+        "truthfinder.com", "instantcheckmate.com", "radaris.com",
+    ))
+}
 searched_brokers = set()
 review_queue = {}
 dismissed_matches = set()
@@ -200,6 +207,7 @@ def scan_brokers():
     if not candidates:
         messagebox.showinfo("Batch search", "No unsearched brokers in this view for this name.", parent=root)
         return
+    candidates.sort(key=lambda candidate: PEOPLE_SEARCH_PRIORITY.get(candidate[1], len(PEOPLE_SEARCH_PRIORITY)))
     limit = simpledialog.askinteger(
         "Search Brokers", f"How many of the {len(candidates)} remaining domains should ClearTrace search?",
         minvalue=1, maxvalue=len(candidates), initialvalue=min(25, len(candidates)), parent=root,
@@ -240,9 +248,11 @@ def scan_brokers():
             updates.put(("done",))
 
     completed = 0
+    returned = 0
+    queued = 0
 
     def apply_updates():
-        nonlocal completed
+        nonlocal completed, returned, queued
         global batch_busy
         try:
             while True:
@@ -253,7 +263,7 @@ def scan_brokers():
                     if generation == session_generation:
                         batch_status.set(
                             f"Searched {completed} of {len(candidates)} domains. "
-                            f"{len(review_queue)} possible listings ready to review."
+                            f"Brave returned {returned} links; {queued} new listings queued."
                         )
                     return
                 if generation != session_generation:
@@ -262,6 +272,7 @@ def scan_brokers():
                     messagebox.showerror("Batch search", payload[0], parent=root)
                     continue
                 index, domain, results = payload
+                returned += len(results)
                 for result in results:
                     if not isinstance(result, dict):
                         continue
@@ -277,8 +288,9 @@ def scan_brokers():
                             or (host != domain and not host.endswith("." + domain))):
                         continue
                     match = (term.casefold(), domain, url)
-                    if match not in dismissed_matches:
-                        review_queue.setdefault(match, (index, term, result.get("title") or url))
+                    if match not in dismissed_matches and match not in review_queue:
+                        review_queue[match] = (index, term, result.get("title") or url)
+                        queued += 1
                 searched_brokers.add((term.casefold(), domain))
                 completed += 1
                 batch_status.set(
