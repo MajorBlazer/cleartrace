@@ -17,7 +17,7 @@ style = ttk.Style(root)
 style.theme_use("clam")
 style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202020", rowheight=26)
 style.map("Treeview", background=[("selected", "#245a81")], foreground=[("selected", "#ffffff")])
-root.title("ClearTrace Desktop v0.9")
+root.title("ClearTrace Desktop v0.9.1")
 root.geometry("1000x780")
 root.minsize(740, 570)
 frame = ttk.Frame(root, padding=18)
@@ -142,7 +142,7 @@ def connect_brave():
         brave_button_label.set("Change Brave Key")
 
 
-def run_brave(query):
+def run_brave(query, *, connection_test=False):
     global brave_busy
     if brave_busy or batch_busy:
         return
@@ -177,6 +177,10 @@ def run_brave(query):
         brave_busy = False
         if error:
             messagebox.showerror("Brave Search", error, parent=root)
+            return
+
+        if connection_test:
+            messagebox.showinfo("Brave connection", "Brave accepted the test request. Use Search Brokers to look for listings.", parent=root)
             return
 
         window = tk.Toplevel(root)
@@ -430,7 +434,7 @@ ttk.Button(actions,text="Clear session",command=reset).pack(side="right",padx=3)
 brave_actions = ttk.Frame(frame)
 brave_actions.pack(fill="x", pady=(0, 8))
 ttk.Button(brave_actions, textvariable=brave_button_label, command=connect_brave).pack(side="left", padx=3)
-ttk.Button(brave_actions, text="Test Brave Search", command=lambda: run_brave("Greenville SC")).pack(side="left", padx=3)
+ttk.Button(brave_actions, text="Check Brave Connection", command=lambda: run_brave("Greenville SC", connection_test=True)).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Search Brokers", command=scan_brokers).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Review Matches", command=review_matches).pack(side="left", padx=3)
 stop_button = ttk.Button(brave_actions, text="Stop Search", command=stop_scan.set, state="disabled")
