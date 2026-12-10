@@ -1,0 +1,2192 @@
+[
+  {
+    "company": "24Counter",
+    "domain": "24counter.com",
+    "optOutUrl": "https://24counter.com/opt-out/"
+  },
+  {
+    "company": "Whitepages (411.com)",
+    "domain": "411.com",
+    "optOutUrl": "https://www.whitepages.com/suppression-requests"
+  },
+  {
+    "company": "411.info",
+    "domain": "411.info",
+    "optOutUrl": "https://411.info/manage/"
+  },
+  {
+    "company": "411Locate",
+    "domain": "411locate.com",
+    "optOutUrl": "https://www.411locate.com/"
+  },
+  {
+    "company": "Absolute People Search",
+    "domain": "absolutepeoplesearch.com",
+    "optOutUrl": "https://absolutepeoplesearch.com/optout"
+  },
+  {
+    "company": "Acxiom",
+    "domain": "acxiom.com",
+    "optOutUrl": "https://www.acxiom.com/optout/"
+  },
+  {
+    "company": "Intelius / PeopleConnect",
+    "domain": "address.us.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/?brand=Intelius"
+  },
+  {
+    "company": "Intelius / PeopleConnect",
+    "domain": "addresses.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/?brand=Intelius"
+  },
+  {
+    "company": "Adstra (American List Counsel)",
+    "domain": "adstradata.com",
+    "optOutUrl": "https://privacyportal.onetrust.com/webform/3d2d5e0c-bd98-46b8-906c-ede68a6f6a80/f54a1b10-bb5d-4c99-9521-3e08dc527583"
+  },
+  {
+    "company": "Advanced People Search",
+    "domain": "advanced-people-search.com",
+    "optOutUrl": "https://www.advanced-people-search.com/static/view/optout/"
+  },
+  {
+    "company": "AdvancedBackgroundChecks",
+    "domain": "advancedbackgroundchecks.com",
+    "optOutUrl": "https://www.advancedbackgroundchecks.com/removal"
+  },
+  {
+    "company": "InfoTracer network",
+    "domain": "affordablebackgroundchecks.com",
+    "optOutUrl": "https://infotracer.com/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "alabamaarrests.org",
+    "optOutUrl": "https://www.alabamaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "alabamacourtrecords.us",
+    "optOutUrl": "https://alabamacourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "alaskaarrests.org",
+    "optOutUrl": "https://www.alaskaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "alaskacourtrecords.us",
+    "optOutUrl": "https://alaskacourtrecords.us/optout/"
+  },
+  {
+    "company": "AllAreaCodes",
+    "domain": "allareacodes.com",
+    "optOutUrl": "https://www.allareacodes.com/remove_name.htm"
+  },
+  {
+    "company": "Alliant",
+    "domain": "alliantinsight.com",
+    "optOutUrl": "https://privacyportal-cdn.onetrust.com/dsarwebform/591ac1c1-3a1e-496f-9e43-ff4afb5fef85/2b52262e-8ada-4725-b86e-e4b960336f96.html"
+  },
+  {
+    "company": "Amedisys, Inc.",
+    "domain": "amedisys.com",
+    "optOutUrl": "https://cdn.amedisys.com/userfiles/CCPA%20Request%20Form.pdf"
+  },
+  {
+    "company": "AmericaPhoneBook",
+    "domain": "americaphonebook.com",
+    "optOutUrl": "https://www.americaphonebook.com/contact.php"
+  },
+  {
+    "company": "AnyWho (Intelius/PeopleConnect)",
+    "domain": "anywho.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/?brand=Intelius"
+  },
+  {
+    "company": "Archives.com (Ancestry)",
+    "domain": "archives.com",
+    "optOutUrl": "https://www.archives.com/?_act=Optout"
+  },
+  {
+    "company": "Areacode-Lookup",
+    "domain": "areacode-lookup.com",
+    "optOutUrl": "https://www.areacode-lookup.com/optout"
+  },
+  {
+    "company": "Arivify (property data)",
+    "domain": "arivify.com",
+    "optOutUrl": "https://www.arivify.com/removal"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "arizonaarrests.org",
+    "optOutUrl": "https://www.arizonaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "arizonacourtrecords.us",
+    "optOutUrl": "https://arizonacourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "arkansasarrests.org",
+    "optOutUrl": "https://www.arkansasarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "arkansascourtrecords.us",
+    "optOutUrl": "https://arkansascourtrecords.us/optout/"
+  },
+  {
+    "company": "ArrestFacts (BeenVerified-related)",
+    "domain": "arrestfacts.com",
+    "optOutUrl": "https://arrestfacts.com/ng/control/privacy"
+  },
+  {
+    "company": "AtData (formerly TowerData)",
+    "domain": "atdata.com",
+    "optOutUrl": "https://instantdata.atdata.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "azerch.com",
+    "optOutUrl": "https://www.azerch.com/Policies/Privacy"
+  },
+  {
+    "company": "BackgroundAlert",
+    "domain": "backgroundalert.com",
+    "optOutUrl": "https://www.backgroundalert.com/optout/"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "backgroundcheck.run",
+    "optOutUrl": "https://backgroundcheck.run/ng/control/privacy"
+  },
+  {
+    "company": "BackgroundCheckers",
+    "domain": "backgroundcheckers.net",
+    "optOutUrl": "https://www.backgroundcheckers.net/optOut/name/landing"
+  },
+  {
+    "company": "BackgroundChecks.org (BeenVerified data)",
+    "domain": "backgroundchecks.org",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "Background Hawk (TruthFinder)",
+    "domain": "backgroundhawk.com",
+    "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/"
+  },
+  {
+    "company": "BeenVerified (Lifetime Value Co)",
+    "domain": "beenverified.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "BestHistorySites",
+    "domain": "besthistorysites.net",
+    "optOutUrl": "https://besthistorysites.net/opt-out"
+  },
+  {
+    "company": "Oracle BlueKai",
+    "domain": "bluekai.com",
+    "optOutUrl": "https://bluekai.com/consumers_optout.php"
+  },
+  {
+    "company": "Bumper (BeenVerified family)",
+    "domain": "bumper.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "Arrests.org-style site",
+    "domain": "californiaarrestrecords.org",
+    "optOutUrl": "https://www.californiaarrestrecords.org/request-portal"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "californiaarrests.org",
+    "optOutUrl": "https://www.californiaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "californiacourtrecords.us",
+    "optOutUrl": "https://californiacourtrecords.us/optout/"
+  },
+  {
+    "company": "California Criminal Records Search",
+    "domain": "californiacriminalrecords.org",
+    "optOutUrl": "https://californiacriminalrecords.org/contact"
+  },
+  {
+    "company": "CallApp Software Ltd.",
+    "domain": "callapp.com",
+    "optOutUrl": "https://callapp.com/support/can-i-wipe-my-information-from-callapp-2"
+  },
+  {
+    "company": "CallerCenter",
+    "domain": "callercenter.com",
+    "optOutUrl": "https://www.callercenter.com/"
+  },
+  {
+    "company": "CallerSmart",
+    "domain": "callersmart.com",
+    "optOutUrl": "https://www.callersmart.com/data"
+  },
+  {
+    "company": "CallTruth",
+    "domain": "calltruth.com",
+    "optOutUrl": "https://www.calltruth.com/"
+  },
+  {
+    "company": "CellRevealer",
+    "domain": "cellrevealer.com",
+    "optOutUrl": "https://www.cellrevealer.com/"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "centeda.com",
+    "optOutUrl": "https://centeda.com/control/privacy"
+  },
+  {
+    "company": "CheckPeople",
+    "domain": "checkpeople.com",
+    "optOutUrl": "https://checkpeople.com/do-not-sell-info"
+  },
+  {
+    "company": "CheckSecrets (Truth Now LLC)",
+    "domain": "checksecrets.com",
+    "optOutUrl": "https://checksecrets.com/"
+  },
+  {
+    "company": "CheckThem",
+    "domain": "checkthem.com",
+    "optOutUrl": "https://www.checkthem.com/optout/"
+  },
+  {
+    "company": "City-Data.com",
+    "domain": "city-data.com",
+    "optOutUrl": "https://www.city-data.com/delrequest/form.php"
+  },
+  {
+    "company": "Classmates.com",
+    "domain": "classmates.com",
+    "optOutUrl": "https://www.classmates.com/about/privacy#p-8"
+  },
+  {
+    "company": "InfoTracer network",
+    "domain": "clicksearch.us",
+    "optOutUrl": "https://clicksearch.us/optout"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "clubset.com",
+    "optOutUrl": "https://clubset.com/control/privacy"
+  },
+  {
+    "company": "Clustermaps.NET",
+    "domain": "clustermaps.net",
+    "optOutUrl": "https://clustermaps.net/opt-out/"
+  },
+  {
+    "company": "ClustrMaps",
+    "domain": "clustrmaps.com",
+    "optOutUrl": "https://clustrmaps.com/bl/opt-out"
+  },
+  {
+    "company": "CocoFinder",
+    "domain": "cocofinder.com",
+    "optOutUrl": "https://cocofinder.com/remove-my-info"
+  },
+  {
+    "company": "CocoFinder.net",
+    "domain": "cocofinder.net",
+    "optOutUrl": "https://cocofinder.net/remove-my-info"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "coloradoarrests.org",
+    "optOutUrl": "https://www.coloradoarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "coloradocourtrecords.us",
+    "optOutUrl": "https://coloradocourtrecords.us/optout/"
+  },
+  {
+    "company": "ColoradoResidentDirectory",
+    "domain": "coloradoresidentdirectory.com",
+    "optOutUrl": "https://www.coloradoresidentdirectory.com/opt-out"
+  },
+  {
+    "company": "ConfidentialPhoneLookup",
+    "domain": "confidentialphonelookup.com",
+    "optOutUrl": "https://www.confidentialphonelookup.com/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "connecticutcourtrecords.us",
+    "optOutUrl": "https://connecticutcourtrecords.us/optout/"
+  },
+  {
+    "company": "Connecticut Resident Directory",
+    "domain": "connecticutresidentdirectory.com",
+    "optOutUrl": "https://www.connecticutresidentdirectory.com/opt-out"
+  },
+  {
+    "company": "CoreLogic (Cotality)",
+    "domain": "corelogic.com",
+    "optOutUrl": "https://www.corelogic.com/ccpa"
+  },
+  {
+    "company": "CorporationWiki",
+    "domain": "corporationwiki.com",
+    "optOutUrl": "https://www.corporationwiki.com/profiles/public"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "councilon.com",
+    "optOutUrl": "https://councilon.com/ex/control/privacy"
+  },
+  {
+    "company": "CourtCaseFinder",
+    "domain": "courtcasefinder.com",
+    "optOutUrl": "https://courtcasefinder.com"
+  },
+  {
+    "company": "StateRecords.org network (hub)",
+    "domain": "courtrecords.us",
+    "optOutUrl": "https://courtrecords.us/optout/"
+  },
+  {
+    "company": "Criminal.com (TruthFinder)",
+    "domain": "criminal.com",
+    "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/"
+  },
+  {
+    "company": "CriminalPages (InfoTracer-linked)",
+    "domain": "criminalpages.com",
+    "optOutUrl": "https://members.criminalpages.com/customer/opt-out"
+  },
+  {
+    "company": "CriminalRecords.com (Intelius)",
+    "domain": "criminalrecords.com",
+    "optOutUrl": "https://www.intelius.com/privacy-center"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "ctarrests.org",
+    "optOutUrl": "https://www.ctarrests.org/request-portal"
+  },
+  {
+    "company": "Cubib",
+    "domain": "cubib.com",
+    "optOutUrl": "https://cubib.com/optout.php"
+  },
+  {
+    "company": "CyberBackgroundChecks",
+    "domain": "cyberbackgroundchecks.com",
+    "optOutUrl": "https://www.cyberbackgroundchecks.com/removal"
+  },
+  {
+    "company": "Data Axle (InfoUSA)",
+    "domain": "data-axle.com",
+    "optOutUrl": "https://www.data-axle.com/do-not-sell-my-data/"
+  },
+  {
+    "company": "Oracle Data Cloud (Datalogix/BlueKai)",
+    "domain": "datacloudoptout.oracle.com",
+    "optOutUrl": "https://datacloudoptout.oracle.com/"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "dataveria.com",
+    "optOutUrl": "https://dataveria.com/opt-out/privacy"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "dcarrests.org",
+    "optOutUrl": "https://www.dcarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "delawarecourtrecords.us",
+    "optOutUrl": "https://delawarecourtrecords.us/optout/"
+  },
+  {
+    "company": "InfoTracer",
+    "domain": "dewarrants.org",
+    "optOutUrl": "https://infotracer.com/optout/"
+  },
+  {
+    "company": "DexKnows.com (Thryv)",
+    "domain": "dexknows.com",
+    "optOutUrl": "https://privacyportal-cdn.onetrust.com/dsarwebform/dd6500c7-03cb-45b0-8bed-97ece55a892d/cfcefb69-41db-4aee-bd00-c702df72ee0f.html"
+  },
+  {
+    "company": "DOBSearch",
+    "domain": "dobsearch.com",
+    "optOutUrl": "https://www.dobsearch.com/people-finder/"
+  },
+  {
+    "company": "FTC (govt, not a data broker)",
+    "domain": "donotcall.gov",
+    "optOutUrl": "https://www.donotcall.gov/"
+  },
+  {
+    "company": "Drunk Drivers",
+    "domain": "drunkdrivers.org",
+    "optOutUrl": "https://drunkdrivers.org/remove-my-info/"
+  },
+  {
+    "company": "EasyBackgroundChecks (Intelius)",
+    "domain": "easybackgroundchecks.com",
+    "optOutUrl": "https://www.intelius.com/suppression-center/"
+  },
+  {
+    "company": "EmailTracer",
+    "domain": "emailtracer.com",
+    "optOutUrl": "https://emailtracer.com/optout"
+  },
+  {
+    "company": "Epsilon",
+    "domain": "epsilon.com",
+    "optOutUrl": "https://legal.epsilon.com/dsr/"
+  },
+  {
+    "company": "Equifax",
+    "domain": "equifax.com",
+    "optOutUrl": "https://myprivacy.equifax.com/"
+  },
+  {
+    "company": "Experian",
+    "domain": "experian.com",
+    "optOutUrl": "https://www.experian.com/privacy/opting_out"
+  },
+  {
+    "company": "First Advantage Corporation",
+    "domain": "fadv.com",
+    "optOutUrl": "https://fadv.com/privacy-center/non-us-residents/your-rights/"
+  },
+  {
+    "company": "FamilySearch",
+    "domain": "familysearch.org",
+    "optOutUrl": "https://www.familysearch.org/en/help/helpcenter/article/how-do-i-remove-vitals-information-in-family-tree"
+  },
+  {
+    "company": "FamilyTreeNow",
+    "domain": "familytreenow.com",
+    "optOutUrl": "https://www.familytreenow.com/optout"
+  },
+  {
+    "company": "Fandom, Inc.",
+    "domain": "fandom.com",
+    "optOutUrl": "https://itlaw.fandom.com/wiki/Opt-out"
+  },
+  {
+    "company": "FastBackgroundCheck",
+    "domain": "fastbackgroundcheck.com",
+    "optOutUrl": "https://www.fastbackgroundcheck.com/"
+  },
+  {
+    "company": "FastPeopleSearch",
+    "domain": "fastpeoplesearch.com",
+    "optOutUrl": "https://www.fastpeoplesearch.com/removal"
+  },
+  {
+    "company": "FastPeopleSearch.io",
+    "domain": "fastpeoplesearch.io",
+    "optOutUrl": "https://fastpeoplesearch.io/remove-my-info"
+  },
+  {
+    "company": "FindMugshots",
+    "domain": "findmugshots.com",
+    "optOutUrl": "https://www.findmugshots.com/google_remove.php"
+  },
+  {
+    "company": "FindPeopleFast.net",
+    "domain": "findpeoplefast.net",
+    "optOutUrl": "https://findpeoplefast.net/company/remove-my-info"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "flarrests.org",
+    "optOutUrl": "https://www.flarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "floridacourtrecords.us",
+    "optOutUrl": "https://floridacourtrecords.us/optout/"
+  },
+  {
+    "company": "FloridaParcels.com",
+    "domain": "floridaparcels.com",
+    "optOutUrl": "https://floridaparcels.com/redaction/"
+  },
+  {
+    "company": "FloridaResidentsDirectory",
+    "domain": "floridaresidentsdirectory.com",
+    "optOutUrl": "https://www.floridaresidentsdirectory.com/opt-out"
+  },
+  {
+    "company": "Florida Voter Directory",
+    "domain": "floridavoterdirectory.com",
+    "optOutUrl": "https://www.floridavoterdirectory.com/opt-out"
+  },
+  {
+    "company": "Foller.me",
+    "domain": "foller.me",
+    "optOutUrl": "https://www.foller.me/do-not-sell"
+  },
+  {
+    "company": "FreeBackgroundCheck.org",
+    "domain": "freebackgroundcheck.org",
+    "optOutUrl": "https://www.freebackgroundcheck.org/"
+  },
+  {
+    "company": "FreeBackgroundChecks.com",
+    "domain": "freebackgroundchecks.com",
+    "optOutUrl": "https://freebackgroundchecks.com/optout/"
+  },
+  {
+    "company": "FreePeopleDirectory (Spokeo data)",
+    "domain": "freepeopledirectory.com",
+    "optOutUrl": "https://www.freepeopledirectory.com/optout"
+  },
+  {
+    "company": "FreePeopleSearch.com",
+    "domain": "freepeoplesearch.com",
+    "optOutUrl": "https://freepeoplesearch.com/remove-info/"
+  },
+  {
+    "company": "BeenVerified (LTV)",
+    "domain": "freephonetracer.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "georgiaarrests.org",
+    "optOutUrl": "https://www.georgiaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "georgiacourtrecords.us",
+    "optOutUrl": "https://georgiacourtrecords.us/optout/"
+  },
+  {
+    "company": "GetEmail.io",
+    "domain": "getemail.io",
+    "optOutUrl": "https://getemail.io/privacy_policy/"
+  },
+  {
+    "company": "Glad I Know",
+    "domain": "gladiknow.com",
+    "optOutUrl": "https://gladiknow.com/opt-out"
+  },
+  {
+    "company": "GoLookUp",
+    "domain": "golookup.com",
+    "optOutUrl": "https://golookup.com/support/optout"
+  },
+  {
+    "company": "GovernmentRegistry.org",
+    "domain": "governmentregistry.org",
+    "optOutUrl": "https://www.governmentregistry.org/opt-out"
+  },
+  {
+    "company": "GovernmentRegistry family",
+    "domain": "govregistry.us",
+    "optOutUrl": "https://www.governmentregistry.org/opt-out"
+  },
+  {
+    "company": "InfoTracer",
+    "domain": "govwarrantsearch.org",
+    "optOutUrl": "https://infotracer.com/optout/"
+  },
+  {
+    "company": "Houston Association of REALTORS",
+    "domain": "har.com",
+    "optOutUrl": "https://www.har.com/question/27460_how-can-i-opt-out-of-the-zillow-listing"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "hawaiiarrests.org",
+    "optOutUrl": "https://www.hawaiiarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "hawaiicourtrecords.us",
+    "optOutUrl": "https://hawaiicourtrecords.us/optout/"
+  },
+  {
+    "company": "HireRight, LLC",
+    "domain": "hireright.com",
+    "optOutUrl": "https://www.hireright.com/legal/united-states-opt-out-rights-outside-of-california"
+  },
+  {
+    "company": "Hodges Directory",
+    "domain": "hodges-directory.us",
+    "optOutUrl": "https://hodges-directory.us/"
+  },
+  {
+    "company": "Homemetry (property-directory network)",
+    "domain": "homemetry.com",
+    "optOutUrl": "https://homemetry.com/control/privacy"
+  },
+  {
+    "company": "HomeOwnershipReport",
+    "domain": "homeownershipreport.com",
+    "optOutUrl": "https://www.homeownershipreport.com/"
+  },
+  {
+    "company": "HPCC-USA (Online Phone Directory)",
+    "domain": "hpcc-usa.org",
+    "optOutUrl": "https://www.hpcc-usa.org/research/change-listing.html"
+  },
+  {
+    "company": "HudwayGlass / Homemetry (property directory)",
+    "domain": "hudwayglass.com",
+    "optOutUrl": "https://hudwayglass.com/page/privacy"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "idahoarrests.org",
+    "optOutUrl": "https://www.idahoarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "idahocourtrecords.us",
+    "optOutUrl": "https://idahocourtrecords.us/optout/"
+  },
+  {
+    "company": "IDCrawl",
+    "domain": "idcrawl.com",
+    "optOutUrl": "https://www.idcrawl.com/remove-my-information"
+  },
+  {
+    "company": "IDnotify",
+    "domain": "idnotify.com",
+    "optOutUrl": "https://portal.idnotify.com/privacy-policy"
+  },
+  {
+    "company": "IDStrong",
+    "domain": "idstrong.com",
+    "optOutUrl": "https://www.idstrong.com/remove-my-information/"
+  },
+  {
+    "company": "IDTrue",
+    "domain": "idtrue.com",
+    "optOutUrl": "https://www.idtrue.com/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "illinoisarrests.org",
+    "optOutUrl": "https://www.illinoisarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "illinoiscourtrecords.us",
+    "optOutUrl": "https://illinoiscourtrecords.us/optout/"
+  },
+  {
+    "company": "Illinois Prison Talk",
+    "domain": "illinoisprisontalk.org",
+    "optOutUrl": "https://illinoisprisontalk.org/remove-my-info.php"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "indianaarrests.org",
+    "optOutUrl": "https://www.indianaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "indianacourtrecords.us",
+    "optOutUrl": "https://indianacourtrecords.us/optout/"
+  },
+  {
+    "company": "Information.com",
+    "domain": "information.com",
+    "optOutUrl": "https://information.com/opt-out"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "inforver.com",
+    "optOutUrl": "https://inforver.com/control/privacy"
+  },
+  {
+    "company": "InfoTracer",
+    "domain": "infotracer.com",
+    "optOutUrl": "https://infotracer.com/optout/"
+  },
+  {
+    "company": "InmatesSearcher",
+    "domain": "inmatessearcher.com",
+    "optOutUrl": "https://www.inmatessearcher.com/optOut/name/landing"
+  },
+  {
+    "company": "Innovis",
+    "domain": "innovis.com",
+    "optOutUrl": "https://www.innovis.com/personal/optOutOptIn"
+  },
+  {
+    "company": "InstantCheckmate (PeopleConnect)",
+    "domain": "instantcheckmate.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/"
+  },
+  {
+    "company": "InstantCheckSpy (TruthFinder)",
+    "domain": "instantcheckspy.com",
+    "optOutUrl": "https://www.truthfinder.com/privacy-center"
+  },
+  {
+    "company": "Intelius (PeopleConnect)",
+    "domain": "intelius.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "iowaarrests.org",
+    "optOutUrl": "https://www.iowaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "iowacourtrecords.us",
+    "optOutUrl": "https://iowacourtrecords.us/optout/"
+  },
+  {
+    "company": "IPQualityScore LLC",
+    "domain": "ipqualityscore.com",
+    "optOutUrl": "https://www.ipqualityscore.com/domain-reputation/optout.networkadvertising.org"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "kansasarrests.org",
+    "optOutUrl": "https://www.kansasarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "kansascourtrecords.us",
+    "optOutUrl": "https://kansascourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "kentuckyarrests.org",
+    "optOutUrl": "https://www.kentuckyarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "kentuckycourtrecords.us",
+    "optOutUrl": "https://kentuckycourtrecords.us/optout/"
+  },
+  {
+    "company": "Kids Live Safe",
+    "domain": "kidslivesafe.com",
+    "optOutUrl": "https://www.kidslivesafe.com/help-center/privacy-requests"
+  },
+  {
+    "company": "Kiwi Searches",
+    "domain": "kiwisearches.com",
+    "optOutUrl": "https://kiwisearches.com/privacy"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "kwold.com",
+    "optOutUrl": "https://kwold.com/ns/control/privacy"
+  },
+  {
+    "company": "Lenso AI",
+    "domain": "lenso.ai",
+    "optOutUrl": "https://lenso.ai/en/opt-out"
+  },
+  {
+    "company": "LexisNexis",
+    "domain": "lexisnexis.com",
+    "optOutUrl": "https://optout.lexisnexis.com/"
+  },
+  {
+    "company": "LicensePlateData",
+    "domain": "licenseplatedata.com",
+    "optOutUrl": "https://licenseplatedata.com/contact"
+  },
+  {
+    "company": "LiveRamp",
+    "domain": "liveramp.com",
+    "optOutUrl": "https://submit-irm.trustarc.com/services/validation/697ea013-8e66-44aa-94c5-fa9d38dd439c"
+  },
+  {
+    "company": "LocatePeople",
+    "domain": "locatepeople.org",
+    "optOutUrl": "https://www.locatepeople.org/optout"
+  },
+  {
+    "company": "Lookify",
+    "domain": "lookify.io",
+    "optOutUrl": "https://lookify.io/opt-out"
+  },
+  {
+    "company": "Lotame",
+    "domain": "lotame.com",
+    "optOutUrl": "https://www.lotame.com/about-lotame/privacy/lotames-opt-out/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "louisianaarrests.org",
+    "optOutUrl": "https://www.louisianaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "louisianacourtrecords.us",
+    "optOutUrl": "https://louisianacourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "maarrests.org",
+    "optOutUrl": "https://www.maarrests.org/request-portal"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "mainearrests.org",
+    "optOutUrl": "https://www.mainearrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "mainecourtrecords.us",
+    "optOutUrl": "https://mainecourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "marylandarrests.org",
+    "optOutUrl": "https://www.marylandarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "marylandcourtrecords.us",
+    "optOutUrl": "https://marylandcourtrecords.us/optout/"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "mashpanel.com",
+    "optOutUrl": "https://www.mashpanel.com/remove.php"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "massachusettscourtrecords.us",
+    "optOutUrl": "https://massachusettscourtrecords.us/optout/"
+  },
+  {
+    "company": "Melissa",
+    "domain": "melissa.com",
+    "optOutUrl": "https://apps.melissa.com/user/consumerprivacy.aspx"
+  },
+  {
+    "company": "Merkle (Dentsu)",
+    "domain": "merkle.com",
+    "optOutUrl": "https://www.merkle.com/en/privacy-policy/data-product-privacy-notice/control-your-personal-information.html"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "michiganarrests.org",
+    "optOutUrl": "https://www.michiganarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "michigancourtrecords.us",
+    "optOutUrl": "https://michigancourtrecords.us/optout/"
+  },
+  {
+    "company": "Michigan Residents",
+    "domain": "michiganresidentdatabase.com",
+    "optOutUrl": "https://www.michiganresidentdatabase.com/opt-out"
+  },
+  {
+    "company": "MineralHolders",
+    "domain": "mineralholders.com",
+    "optOutUrl": "https://www.mineralholders.com/opt-out"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "minnesotaarrests.org",
+    "optOutUrl": "https://www.minnesotaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "minnesotacourtrecords.us",
+    "optOutUrl": "https://minnesotacourtrecords.us/optout/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "mississippicourtrecords.us",
+    "optOutUrl": "https://mississippicourtrecords.us/optout/"
+  },
+  {
+    "company": "Mississippi People Records",
+    "domain": "mississippipeoplerecords.org",
+    "optOutUrl": "https://mississippipeoplerecords.org/privacy-policy"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "missouriarrests.org",
+    "optOutUrl": "https://www.missouriarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "missouricourtrecords.us",
+    "optOutUrl": "https://missouricourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "montanaarrests.org",
+    "optOutUrl": "https://www.montanaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "montanacourtrecords.us",
+    "optOutUrl": "https://montanacourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "msarrests.org",
+    "optOutUrl": "https://www.msarrests.org/request-portal"
+  },
+  {
+    "company": "MugshotLook",
+    "domain": "mugshotlook.com",
+    "optOutUrl": "https://www.mugshotlook.com"
+  },
+  {
+    "company": "MyLife",
+    "domain": "mylife.com",
+    "optOutUrl": "https://www.mylife.com/ccpa/index.pubview"
+  },
+  {
+    "company": "PropertyRecs",
+    "domain": "mypropertyrecs.com",
+    "optOutUrl": "https://dashboard.propertyrecs.com/opt-out"
+  },
+  {
+    "company": "Names and Facts",
+    "domain": "namesandfacts.com",
+    "optOutUrl": "https://namesandfacts.com/do-not-sell-my-info"
+  },
+  {
+    "company": "National Public Data",
+    "domain": "nationalpublicdata.com",
+    "optOutUrl": "https://nationalpublicdata.com/optout.html"
+  },
+  {
+    "company": "Native American Netroots",
+    "domain": "nativeamericannetroots.net",
+    "optOutUrl": "https://nativeamericannetroots.net/diary/51"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "ncarrests.org",
+    "optOutUrl": "https://www.ncarrests.org/request-portal"
+  },
+  {
+    "company": "NCTUE (Telecom & Utilities Exchange)",
+    "domain": "nctue.com",
+    "optOutUrl": "https://www.nctueconsumerportal.com/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "ndarrests.org",
+    "optOutUrl": "https://www.ndarrests.org/request-portal"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "nebraskaarrests.org",
+    "optOutUrl": "https://www.nebraskaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "nebraskacourtrecords.us",
+    "optOutUrl": "https://nebraskacourtrecords.us/optout/"
+  },
+  {
+    "company": "Neighbor.report",
+    "domain": "neighbor.report",
+    "optOutUrl": "https://neighbor.report/remove"
+  },
+  {
+    "company": "NeighborWho (BeenVerified family)",
+    "domain": "neighborwho.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "Neustar (TransUnion)",
+    "domain": "neustar.com",
+    "optOutUrl": "https://privacychoices.home.neustar/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "nevadaarrests.org",
+    "optOutUrl": "https://www.nevadaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "nevadacourtrecords.us",
+    "optOutUrl": "https://nevadacourtrecords.us/optout/"
+  },
+  {
+    "company": "NewEnglandFacts",
+    "domain": "newenglandfacts.com",
+    "optOutUrl": "https://newenglandfacts.com/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "newhampshirecourtrecords.us",
+    "optOutUrl": "https://newhampshirecourtrecords.us/optout/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "newjerseycourtrecords.us",
+    "optOutUrl": "https://newjerseycourtrecords.us/optout/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "newmexicocourtrecords.us",
+    "optOutUrl": "https://newmexicocourtrecords.us/optout/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "newyorkcourtrecords.us",
+    "optOutUrl": "https://newyorkcourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "nharrests.org",
+    "optOutUrl": "https://www.nharrests.org/request-portal"
+  },
+  {
+    "company": "Nielsen",
+    "domain": "nielsen.com",
+    "optOutUrl": "https://sites.nielsen.com/legal/privacy-statement/exelate-privacy-policy/opt-in-opt-out/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "njarrests.org",
+    "optOutUrl": "https://www.njarrests.org/request-portal"
+  },
+  {
+    "company": "NJPropertyRecords",
+    "domain": "njpropertyrecords.com",
+    "optOutUrl": "https://njpropertyrecords.com/redaction"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "nmarrests.org",
+    "optOutUrl": "https://www.nmarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "northcarolinacourtrecords.us",
+    "optOutUrl": "https://northcarolinacourtrecords.us/optout/"
+  },
+  {
+    "company": "NorthCarolinaPublicRecords.org (TruthFinder)",
+    "domain": "northcarolinapublicrecords.org",
+    "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/"
+  },
+  {
+    "company": "NC Resident Database",
+    "domain": "northcarolinaresidentdatabase.com",
+    "optOutUrl": "https://www.northcarolinaresidentdatabase.com/opt-out"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "northdakotacourtrecords.us",
+    "optOutUrl": "https://northdakotacourtrecords.us/optout/"
+  },
+  {
+    "company": "NumberGuru (BeenVerified family)",
+    "domain": "numberguru.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "Numberville",
+    "domain": "numberville.com",
+    "optOutUrl": "https://numberville.com/"
+  },
+  {
+    "company": "NumLooker",
+    "domain": "numlooker.com",
+    "optOutUrl": "https://numlooker.com/remove-my-info"
+  },
+  {
+    "company": "NumLookup",
+    "domain": "numlookup.com",
+    "optOutUrl": "https://www.numlookup.com/opt_out"
+  },
+  {
+    "company": "Nuwber",
+    "domain": "nuwber.com",
+    "optOutUrl": "https://nuwber.com/removal/link"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "nyarrests.org",
+    "optOutUrl": "https://www.nyarrests.org/request-portal"
+  },
+  {
+    "company": "OfficialUSA",
+    "domain": "officialusa.com",
+    "optOutUrl": "https://www.officialusa.com/opt-out/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "ohioarrests.org",
+    "optOutUrl": "https://www.ohioarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "ohiocourtrecords.us",
+    "optOutUrl": "https://ohiocourtrecords.us/optout/"
+  },
+  {
+    "company": "Ohio Resident Database",
+    "domain": "ohioresidentdatabase.com",
+    "optOutUrl": "https://www.ohioresidentdatabase.com/opt-out"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "oklahomaarrests.org",
+    "optOutUrl": "https://www.oklahomaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "oklahomacourtrecords.us",
+    "optOutUrl": "https://oklahomacourtrecords.us/optout/"
+  },
+  {
+    "company": "OldPhoneBook",
+    "domain": "oldphonebook.com",
+    "optOutUrl": "https://www.oldphonebook.com/"
+  },
+  {
+    "company": "OnlineSearches (Intelius/PeopleConnect)",
+    "domain": "onlinesearches.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/"
+  },
+  {
+    "company": "Open Public Records (BeenVerified data)",
+    "domain": "open-public-records.com",
+    "optOutUrl": "https://www.open-public-records.com/records_removal.htm"
+  },
+  {
+    "company": "OpenPeopleSearch",
+    "domain": "openpeoplesearch.com",
+    "optOutUrl": "https://openpeoplesearch.com/Consumer"
+  },
+  {
+    "company": "OptOutPrescreen (Experian/Equifax/TransUnion/Innovis)",
+    "domain": "optoutprescreen.com",
+    "optOutUrl": "https://www.optoutprescreen.com/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "oregonarrest.org",
+    "optOutUrl": "https://www.oregonarrest.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "oregoncourtrecords.us",
+    "optOutUrl": "https://oregoncourtrecords.us/optout/"
+  },
+  {
+    "company": "Ownerly (BeenVerified family)",
+    "domain": "ownerly.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "PeekYou",
+    "domain": "peekyou.com",
+    "optOutUrl": "https://www.peekyou.com/about/contact/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "pennsylvaniaarrests.org",
+    "optOutUrl": "https://www.pennsylvaniaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "pennsylvaniacourtrecords.us",
+    "optOutUrl": "https://pennsylvaniacourtrecords.us/optout/"
+  },
+  {
+    "company": "People-Background-Check",
+    "domain": "people-background-check.com",
+    "optOutUrl": "https://www.people-background-check.com/"
+  },
+  {
+    "company": "People-Search.org",
+    "domain": "people-search.org",
+    "optOutUrl": "https://people-search.org"
+  },
+  {
+    "company": "PeopleSearcher",
+    "domain": "people-searchers.com",
+    "optOutUrl": "https://www.peoplesearcher.com/"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "people-wizard.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "YellowPages People (Intelius data)",
+    "domain": "people.yellowpages.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/"
+  },
+  {
+    "company": "PeopleByName",
+    "domain": "peoplebyname.com",
+    "optOutUrl": "https://www.peoplebyname.com/remove.php"
+  },
+  {
+    "company": "PeopleByPhone",
+    "domain": "peoplebyphone.com",
+    "optOutUrl": "https://www.peoplebyphone.com/remove-my-number/"
+  },
+  {
+    "company": "PeopleConnect, Inc.",
+    "domain": "peopleconnect.us",
+    "optOutUrl": "https://peopleconnect.us/california-privacy-rights-disclosure"
+  },
+  {
+    "company": "PeopleFind.com (Intelius)",
+    "domain": "peoplefind.com",
+    "optOutUrl": "https://www.intelius.com/privacy-center"
+  },
+  {
+    "company": "PeopleFinder (PeopleConnect)",
+    "domain": "peoplefinder.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/login"
+  },
+  {
+    "company": "PeopleFinder.Info",
+    "domain": "peoplefinder.info",
+    "optOutUrl": "https://peoplefinder.info/optout"
+  },
+  {
+    "company": "PeopleFinders (Confi-Chek)",
+    "domain": "peoplefinders.com",
+    "optOutUrl": "https://www.peoplefinders.com/opt-out"
+  },
+  {
+    "company": "PeopleLooker (BeenVerified)",
+    "domain": "peoplelooker.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "PeopleSearch (Whitepages)",
+    "domain": "peoplesearch.com",
+    "optOutUrl": "https://www.whitepages.com/suppression-requests"
+  },
+  {
+    "company": "Infomatics LLC network",
+    "domain": "peoplesearch123.com",
+    "optOutUrl": "https://www.peoplesearch123.com/optOut/name/landing"
+  },
+  {
+    "company": "Infomatics LLC network",
+    "domain": "peoplesearcher.com",
+    "optOutUrl": "https://www.peoplesearcher.com/optOut/name/landing"
+  },
+  {
+    "company": "People Search Expert",
+    "domain": "peoplesearchexpert.com",
+    "optOutUrl": "https://www.peoplesearchexpert.com/"
+  },
+  {
+    "company": "PeopleSearchNow",
+    "domain": "peoplesearchnow.com",
+    "optOutUrl": "https://www.peoplesearchnow.com/opt-out"
+  },
+  {
+    "company": "PeopleSearchSite",
+    "domain": "peoplesearchsite.com",
+    "optOutUrl": "https://peoplesearchsite.com/"
+  },
+  {
+    "company": "Infomatics LLC network",
+    "domain": "peoplesearchusa.org",
+    "optOutUrl": "https://www.peoplesearchusa.org/optOut/name/landing"
+  },
+  {
+    "company": "PeopleSmart (BeenVerified)",
+    "domain": "peoplesmart.com",
+    "optOutUrl": "https://www.beenverified.com/app/optout/search"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peopleswhized.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peopleswhizr.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peopleswiz.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peopleswizard.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz",
+    "domain": "peoplewhiz.com",
+    "optOutUrl": "https://www.peoplewhiz.com/remove-my-info"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewhiz.net",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewhized.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewhized.net",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewhizr.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewhizr.net",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "Spokeo (data)",
+    "domain": "peoplewin.com",
+    "optOutUrl": "https://www.spokeo.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewiz.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewizard.net",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "PeopleWhiz network",
+    "domain": "peoplewizr.com",
+    "optOutUrl": "https://www.peoplewhiz.com/optout"
+  },
+  {
+    "company": "Infomatics LLC network",
+    "domain": "personsearchers.com",
+    "optOutUrl": "https://www.personsearchers.com/optOut/name/landing"
+  },
+  {
+    "company": "PhoneBooks.com",
+    "domain": "phonebooks.com",
+    "optOutUrl": "https://www.phonebooks.com/"
+  },
+  {
+    "company": "First Beat Media",
+    "domain": "phonelookup.com",
+    "optOutUrl": "https://www.phonelookup.com/opt"
+  },
+  {
+    "company": "PhoneNumberInfo.us",
+    "domain": "phonenumberinfo.us",
+    "optOutUrl": "https://phonenumberinfo.us/contact.php"
+  },
+  {
+    "company": "PhoneNumbers.org",
+    "domain": "phonenumbers.org",
+    "optOutUrl": "https://phonenumbers.org/optout/"
+  },
+  {
+    "company": "TelephoneDirectories.us",
+    "domain": "premium.telephonedirectories.us",
+    "optOutUrl": "https://www.telephonedirectories.us/Edit_Records"
+  },
+  {
+    "company": "PrivateEye (Confi-Chek)",
+    "domain": "privateeye.com",
+    "optOutUrl": "https://www.privateeye.com/static/view/optout/"
+  },
+  {
+    "company": "PrivateNumberChecker",
+    "domain": "privatenumberchecker.com",
+    "optOutUrl": "https://www.privatenumberchecker.com/removal-request"
+  },
+  {
+    "company": "PrivateRecords.net",
+    "domain": "privaterecords.net",
+    "optOutUrl": "https://www.privaterecords.net/"
+  },
+  {
+    "company": "Infomatics LLC network",
+    "domain": "privatereports.com",
+    "optOutUrl": "https://www.privatereports.com/optOut/name/landingPage"
+  },
+  {
+    "company": "Profile.systems",
+    "domain": "profile.systems",
+    "optOutUrl": "https://profile.systems/"
+  },
+  {
+    "company": "ProPeopleSearch",
+    "domain": "propeoplesearch.com",
+    "optOutUrl": "https://propeoplesearch.com/optout"
+  },
+  {
+    "company": "Whitepages (Property Intel)",
+    "domain": "property.whitepages.com",
+    "optOutUrl": "https://www.whitepages.com/suppression-requests"
+  },
+  {
+    "company": "PropertyChecker.com",
+    "domain": "propertychecker.com",
+    "optOutUrl": "https://propertychecker.com/optout"
+  },
+  {
+    "company": "PropertyIQ",
+    "domain": "propertyiq.com",
+    "optOutUrl": "https://www.propertyiq.com/opt-out/address-search"
+  },
+  {
+    "company": "PropertyReach",
+    "domain": "propertyreach.com",
+    "optOutUrl": "https://www.propertyreach.com/privacy-rights"
+  },
+  {
+    "company": "PropertyRec network",
+    "domain": "propertyrec.com",
+    "optOutUrl": "https://dashboard.propertyrec.com/opt-out"
+  },
+  {
+    "company": "PropertyRecord network",
+    "domain": "propertyrecord.com",
+    "optOutUrl": "https://dashboard.propertyrecord.com/opt-out"
+  },
+  {
+    "company": "PropertyRecs network",
+    "domain": "propertyrecs.com",
+    "optOutUrl": "https://dashboard.propertyrecs.com/opt-out"
+  },
+  {
+    "company": "Pub360",
+    "domain": "pub360.com",
+    "optOutUrl": "https://pub360.com/"
+  },
+  {
+    "company": "PublicDataCheck",
+    "domain": "publicdatacheck.com",
+    "optOutUrl": "https://www.publicdatacheck.com/"
+  },
+  {
+    "company": "PublicDataDigger",
+    "domain": "publicdatadigger.com",
+    "optOutUrl": "https://publicdatadigger.com/remove"
+  },
+  {
+    "company": "PublicDataUSA",
+    "domain": "publicdatausa.com",
+    "optOutUrl": "https://www.publicdatausa.com/"
+  },
+  {
+    "company": "PublicFinders",
+    "domain": "publicfinders.com",
+    "optOutUrl": "https://www.publicfinders.com/"
+  },
+  {
+    "company": "PublicInfoServices",
+    "domain": "publicinfoservices.com",
+    "optOutUrl": "https://www.publicinfoservices.com/"
+  },
+  {
+    "company": "Public Libraries (TruthFinder)",
+    "domain": "publiclibraries.com",
+    "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/"
+  },
+  {
+    "company": "PublicRecord.com",
+    "domain": "publicrecord.com",
+    "optOutUrl": "https://www.publicrecords.us/"
+  },
+  {
+    "company": "PublicRecordCenter.com",
+    "domain": "publicrecordcenter.com",
+    "optOutUrl": "https://www.publicrecordcenter.com/remove.html"
+  },
+  {
+    "company": "PublicRecordReports",
+    "domain": "publicrecordreports.com",
+    "optOutUrl": "https://www.publicrecordreports.com/help-center/privacy-requests"
+  },
+  {
+    "company": "PublicRecords.com (PeopleConnect)",
+    "domain": "publicrecords.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/login"
+  },
+  {
+    "company": "PublicRecords.info",
+    "domain": "publicrecords.info",
+    "optOutUrl": "https://www.publicrecords.info/"
+  },
+  {
+    "company": "PublicRecords.us",
+    "domain": "publicrecords.us",
+    "optOutUrl": "https://dashboard.publicrecords.us/opt-out"
+  },
+  {
+    "company": "PublicRecordsNow (Confi-Chek)",
+    "domain": "publicrecordsnow.com",
+    "optOutUrl": "https://www.publicrecordsnow.com/static/view/optout/"
+  },
+  {
+    "company": "PublicRecordsReviews",
+    "domain": "publicrecordsreviews.com",
+    "optOutUrl": "https://www.publicrecordsreviews.com/"
+  },
+  {
+    "company": "PublicReports (Intelius)",
+    "domain": "publicreports.com",
+    "optOutUrl": "https://www.publicreports.com/"
+  },
+  {
+    "company": "PublicSearcher",
+    "domain": "publicsearcher.com",
+    "optOutUrl": "https://www.publicsearcher.com/"
+  },
+  {
+    "company": "QuickPublicRecords",
+    "domain": "quickpublicrecords.com",
+    "optOutUrl": "https://www.quickpublicrecords.com/help-center/privacy-requests"
+  },
+  {
+    "company": "Radaris",
+    "domain": "radaris.com",
+    "optOutUrl": "https://radaris.com/control/privacy"
+  },
+  {
+    "company": "Rain Street (ArrestFacts)",
+    "domain": "rain-street.org",
+    "optOutUrl": "https://rain-street.org/page/contact"
+  },
+  {
+    "company": "RealPeopleSearch",
+    "domain": "realpeoplesearch.com",
+    "optOutUrl": "https://realpeoplesearch.com/about/remove-my-info"
+  },
+  {
+    "company": "Realtyhop.com",
+    "domain": "realtyhop.com",
+    "optOutUrl": "https://www.realtyhop.com/resources/realtyhop-redaction-request-system/"
+  },
+  {
+    "company": "RecordsFinder",
+    "domain": "recordsfinder.com",
+    "optOutUrl": "https://members.recordsfinder.com/ccpaOptOut"
+  },
+  {
+    "company": "RecordsPage (TruthFinder)",
+    "domain": "recordspage.org",
+    "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/"
+  },
+  {
+    "company": "RecordsQuarry (TruthFinder)",
+    "domain": "recordsquarry.com",
+    "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/"
+  },
+  {
+    "company": "Redfin Corporation",
+    "domain": "redfin.com",
+    "optOutUrl": "https://support.redfin.com/hc/en-us/articles/38493151019419"
+  },
+  {
+    "company": "Rehold",
+    "domain": "rehold.com",
+    "optOutUrl": "https://rehold.com/control/privacy"
+  },
+  {
+    "company": "Reunion.com (MyLife)",
+    "domain": "reunion.com",
+    "optOutUrl": "https://www.mylife.com/ccpa/index.pubview"
+  },
+  {
+    "company": "RevealName",
+    "domain": "revealname.com",
+    "optOutUrl": "https://revealname.com"
+  },
+  {
+    "company": "RevealPhoneOwner",
+    "domain": "revealphoneowner.com",
+    "optOutUrl": "https://www.revealphoneowner.com"
+  },
+  {
+    "company": "Reverseaustralia",
+    "domain": "reverseaustralia.com",
+    "optOutUrl": "https://www.reverseaustralia.com/privacy.php"
+  },
+  {
+    "company": "ReversePhone (Whitepages-affiliated)",
+    "domain": "reversephone.com",
+    "optOutUrl": "https://www.reversephone.com/svc/optout/search/optouts"
+  },
+  {
+    "company": "ReversePhoneCheck",
+    "domain": "reversephonecheck.com",
+    "optOutUrl": "https://www.reversephonecheck.com"
+  },
+  {
+    "company": "ReversePhoneLookup (Intelius/PeopleConnect)",
+    "domain": "reversephonelookup.com",
+    "optOutUrl": "https://www.reversephonelookup.com/remove.php"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "rhodeislandcourtrecords.us",
+    "optOutUrl": "https://rhodeislandcourtrecords.us/optout/"
+  },
+  {
+    "company": "RhodeIslandPeopleRecords.org",
+    "domain": "rhodeislandpeoplerecords.org",
+    "optOutUrl": "https://rhodeislandpeoplerecords.org/opt-out"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "riarrests.org",
+    "optOutUrl": "https://www.riarrests.org/request-portal"
+  },
+  {
+    "company": "Valassis / RRD",
+    "domain": "rrd.com",
+    "optOutUrl": "https://privacyportal.onetrust.com/webform/45e4be25-919b-483f-9f95-12809576a2b3/6e633594-9a81-48bb-97ab-6fb29bf46019"
+  },
+  {
+    "company": "SageStream, LLC",
+    "domain": "sagestreamllc.com",
+    "optOutUrl": "https://www.sagestreamllc.com/opt-out-opt-in/index.html"
+  },
+  {
+    "company": "Salary.com, LLC",
+    "domain": "salary.com",
+    "optOutUrl": "https://www.salary.com/legal/privacy-controls/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "scarrests.org",
+    "optOutUrl": "https://www.scarrests.org/request-portal"
+  },
+  {
+    "company": "Scribd, Inc.",
+    "domain": "scribd.com",
+    "optOutUrl": "https://www.scribd.com/document/253240908/Opt-Out-Form"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "sdarrests.org",
+    "optOutUrl": "https://www.sdarrests.org/request-portal"
+  },
+  {
+    "company": "SealedRecords",
+    "domain": "sealedrecords.net",
+    "optOutUrl": "https://www.sealedrecords.net"
+  },
+  {
+    "company": "Searchbug, Inc.",
+    "domain": "searchbug.com",
+    "optOutUrl": "https://www.searchbug.com/ccpa.aspx"
+  },
+  {
+    "company": "SearchMobileNumber.com",
+    "domain": "searchmobilenumber.com",
+    "optOutUrl": "https://searchmobilenumber.com/privacy-policy"
+  },
+  {
+    "company": "SearchPeopleFree",
+    "domain": "searchpeoplefree.com",
+    "optOutUrl": "https://www.searchpeoplefree.com/opt-out"
+  },
+  {
+    "company": "SearchPeopleFree.net",
+    "domain": "searchpeoplefree.net",
+    "optOutUrl": "https://searchpeoplefree.net/resource/remove-my-info"
+  },
+  {
+    "company": "SearchPublicRecords",
+    "domain": "searchpublicrecords.com",
+    "optOutUrl": "https://www.searchpublicrecords.com/help-center/privacy-requests"
+  },
+  {
+    "company": "SearchQuarry",
+    "domain": "searchquarry.com",
+    "optOutUrl": "https://members.searchquarry.com/opt-out"
+  },
+  {
+    "company": "Search Systems (directory of links)",
+    "domain": "searchsystems.net",
+    "optOutUrl": "https://publicrecords.searchsystems.net/opt-out.php"
+  },
+  {
+    "company": "SearchUSAPeople (InfoTracer)",
+    "domain": "searchusapeople.com",
+    "optOutUrl": "https://www.searchusapeople.com/data-removal-request/"
+  },
+  {
+    "company": "Searqle",
+    "domain": "searqle.com",
+    "optOutUrl": "https://searqle.com/opt-out-information/"
+  },
+  {
+    "company": "SecretInfo",
+    "domain": "secretinfo.org",
+    "optOutUrl": "https://www.secretinfo.org/api/helper/optOutLight/search"
+  },
+  {
+    "company": "SeekHD",
+    "domain": "seekhd.com",
+    "optOutUrl": "https://www.seekhd.com/optout"
+  },
+  {
+    "company": "SimpleContacts",
+    "domain": "simplecontacts.com",
+    "optOutUrl": "https://www.simplecontacts.com/opt-out"
+  },
+  {
+    "company": "SmartBackgroundChecks",
+    "domain": "smartbackgroundchecks.com",
+    "optOutUrl": "https://www.smartbackgroundchecks.com/optout"
+  },
+  {
+    "company": "Snoopstation (Intelius)",
+    "domain": "snoopstation.com",
+    "optOutUrl": "https://www.intelius.com/privacy-center"
+  },
+  {
+    "company": "Social Catfish",
+    "domain": "socialcatfish.com",
+    "optOutUrl": "https://socialcatfish.com/opt-out/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "southcarolinacourtrecords.us",
+    "optOutUrl": "https://southcarolinacourtrecords.us/optout/"
+  },
+  {
+    "company": "SouthCarolinaPublicRecords.com (TruthFinder)",
+    "domain": "southcarolinapublicrecords.com",
+    "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "southdakotacourtrecords.us",
+    "optOutUrl": "https://southdakotacourtrecords.us/optout/"
+  },
+  {
+    "company": "Spokeo",
+    "domain": "spokeo.com",
+    "optOutUrl": "https://www.spokeo.com/optout"
+  },
+  {
+    "company": "Spy Dialer",
+    "domain": "spydialer.com",
+    "optOutUrl": "https://www.spydialer.com/optout.aspx"
+  },
+  {
+    "company": "SpyFly",
+    "domain": "spyfly.com",
+    "optOutUrl": "https://www.spyfly.com"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "statecourts.org",
+    "optOutUrl": "https://www.statecourts.org/optout/"
+  },
+  {
+    "company": "StateRecords.org (InfoTracer hub)",
+    "domain": "staterecords.org",
+    "optOutUrl": "https://members.staterecords.org/opt-out"
+  },
+  {
+    "company": "Subsplash",
+    "domain": "subsplash.com",
+    "optOutUrl": "https://www.subsplash.com/legal/privacy"
+  },
+  {
+    "company": "Sync.ME",
+    "domain": "sync.me",
+    "optOutUrl": "https://sync.me/unsubscribe/"
+  },
+  {
+    "company": "TeamUnify, LLC",
+    "domain": "teamunify.com",
+    "optOutUrl": "https://www.teamunify.com/team/mdest/page/safe-sport/photo-opt-out"
+  },
+  {
+    "company": "Telephone Directories",
+    "domain": "telephonedirectories.us",
+    "optOutUrl": "https://www.telephonedirectories.us/Edit_Records"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "tennesseearrests.org",
+    "optOutUrl": "https://www.tennesseearrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "tennesseecourtrecords.us",
+    "optOutUrl": "https://tennesseecourtrecords.us/optout/"
+  },
+  {
+    "company": "TennHelp",
+    "domain": "tennhelp.com",
+    "optOutUrl": "https://www.tennhelp.com/public-resources/change-listing.html"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "texasarrests.org",
+    "optOutUrl": "https://www.texasarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "texascourtrecords.us",
+    "optOutUrl": "https://texascourtrecords.us/optout/"
+  },
+  {
+    "company": "TexasWarrantRoundup.org",
+    "domain": "texaswarrantroundup.org",
+    "optOutUrl": "https://texaswarrantroundup.org/InfoPayOpt-OutNew.pdf"
+  },
+  {
+    "company": "ThatsThem",
+    "domain": "thatsthem.com",
+    "optOutUrl": "https://thatsthem.com/optout"
+  },
+  {
+    "company": "The Dots Global Limited",
+    "domain": "the-dots.com",
+    "optOutUrl": "https://the-dots.com/"
+  },
+  {
+    "company": "The Bump",
+    "domain": "thebump.com",
+    "optOutUrl": "https://support.thebump.com/hc/en-us/articles/34980593049748"
+  },
+  {
+    "company": "Data Trust",
+    "domain": "thedatatrust.com",
+    "optOutUrl": "https://thedatatrust.com/do-not-sell-my-personal-information/"
+  },
+  {
+    "company": "ThePublicIndex",
+    "domain": "thepublicindex.org",
+    "optOutUrl": "https://thepublicindex.org/optout"
+  },
+  {
+    "company": "Thomson Reuters (CLEAR)",
+    "domain": "thomsonreuters.com",
+    "optOutUrl": "https://privacyportal.onetrust.com/webform/dbf5ae8a-0a6a-4f4b-b527-7f94d0de6bbc/170d8ef9-9f1c-45f6-b338-9f3fb30c801e"
+  },
+  {
+    "company": "Topwa.org",
+    "domain": "topwa.org",
+    "optOutUrl": "https://www.topwa.org"
+  },
+  {
+    "company": "Torre Labs, Inc.",
+    "domain": "torre.ai",
+    "optOutUrl": "https://torre.ai/en/terms"
+  },
+  {
+    "company": "TowerData, Inc.",
+    "domain": "towerdata.com",
+    "optOutUrl": "https://www.towerdata.com/ccpa-form"
+  },
+  {
+    "company": "TransUnion",
+    "domain": "transunion.com",
+    "optOutUrl": "https://www.transunion.com/consumer-privacy"
+  },
+  {
+    "company": "TruePeopleSearch",
+    "domain": "truepeoplesearch.com",
+    "optOutUrl": "https://www.truepeoplesearch.com/removal"
+  },
+  {
+    "company": "TruePeopleSearch.net",
+    "domain": "truepeoplesearch.net",
+    "optOutUrl": "https://truepeoplesearch.net/remove-my-info"
+  },
+  {
+    "company": "Trulia, LLC",
+    "domain": "trulia.com",
+    "optOutUrl": "https://support.trulia.com/hc/en-us/articles/221366928"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "trustifo.com",
+    "optOutUrl": "https://trustifo.com/page/privacy"
+  },
+  {
+    "company": "TruthFinder (PeopleConnect)",
+    "domain": "truthfinder.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/"
+  },
+  {
+    "company": "TruthRecord (We Inform LLC)",
+    "domain": "truthrecord.org",
+    "optOutUrl": "https://www.truthrecord.org/name_search/landing_page"
+  },
+  {
+    "company": "TruthViewer",
+    "domain": "truthviewer.com",
+    "optOutUrl": "https://www.truthviewer.com/api/helper/optOutLight/search"
+  },
+  {
+    "company": "uFind.name",
+    "domain": "ufind.name",
+    "optOutUrl": "https://ufind.name/opt-out"
+  },
+  {
+    "company": "UnitedStatesPhonebook (USPhoneBook)",
+    "domain": "unitedstatesphonebook.com",
+    "optOutUrl": "https://www.usphonebook.com/removal"
+  },
+  {
+    "company": "UnMask",
+    "domain": "unmask.com",
+    "optOutUrl": "https://unmask.com/opt-out/"
+  },
+  {
+    "company": "USA Public Data Search",
+    "domain": "usa-official.com",
+    "optOutUrl": "https://usa-official.com/optout"
+  },
+  {
+    "company": "USA-People-Search",
+    "domain": "usa-people-search.com",
+    "optOutUrl": "https://www.usa-people-search.com/manage"
+  },
+  {
+    "company": "USATrace (PeopleFinders)",
+    "domain": "usatrace.com",
+    "optOutUrl": "https://www.usatrace.com/your-privacy/"
+  },
+  {
+    "company": "User-Searcher",
+    "domain": "user-searcher.com",
+    "optOutUrl": "https://blog.user-searcher.com/policy"
+  },
+  {
+    "company": "USPhoneBook",
+    "domain": "usphonebook.com",
+    "optOutUrl": "https://www.usphonebook.com/opt-out"
+  },
+  {
+    "company": "USRecords (InfoTracer)",
+    "domain": "usrecords.net",
+    "optOutUrl": "https://www.usrecords.net"
+  },
+  {
+    "company": "US Search (PeopleConnect)",
+    "domain": "ussearch.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/"
+  },
+  {
+    "company": "InfoTracer",
+    "domain": "uswarrants.org",
+    "optOutUrl": "https://infotracer.com/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "utaharrests.org",
+    "optOutUrl": "https://www.utaharrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "utahcourtrecords.us",
+    "optOutUrl": "https://utahcourtrecords.us/optout/"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "verecor.com",
+    "optOutUrl": "https://verecor.com/control/privacy"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "vericora.com",
+    "optOutUrl": "https://vericora.com/ng/control/privacy"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "veriforia.com",
+    "optOutUrl": "https://veriforia.com/ng/control/privacy"
+  },
+  {
+    "company": "VerifyPublicRecords (CISNationwide)",
+    "domain": "verifypublicrecords.com",
+    "optOutUrl": "https://verifypublicrecords.com/Opt%20Out.html"
+  },
+  {
+    "company": "VerifyRecords (InfoPay)",
+    "domain": "verifyrecords.com",
+    "optOutUrl": "https://verifyrecords.com/optout.html"
+  },
+  {
+    "company": "InfoTracer network",
+    "domain": "verifythem.org",
+    "optOutUrl": "https://infotracer.com/optout"
+  },
+  {
+    "company": "Veripages",
+    "domain": "veripages.com",
+    "optOutUrl": "https://veripages.com/inner/control-privacy"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "vermontcourtrecords.us",
+    "optOutUrl": "https://vermontcourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "virginiaarrests.org",
+    "optOutUrl": "https://www.virginiaarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "virginiacourtrecords.us",
+    "optOutUrl": "https://virginiacourtrecords.us/optout/"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "virtory.com",
+    "optOutUrl": "https://virtory.com/prvt/control/privacy"
+  },
+  {
+    "company": "VoterRecords.com",
+    "domain": "voterrecords.com",
+    "optOutUrl": "https://voterrecords.com/faq"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "vtarrests.org",
+    "optOutUrl": "https://www.vtarrests.org/request-portal"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "washingtonarrests.org",
+    "optOutUrl": "https://www.washingtonarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "washingtoncourtrecords.us",
+    "optOutUrl": "https://washingtoncourtrecords.us/optout/"
+  },
+  {
+    "company": "WebMD Health Corp.",
+    "domain": "webmd.com",
+    "optOutUrl": "https://www.webmd.com/about-webmd-policies/about-ccpa-do-not-sell"
+  },
+  {
+    "company": "WeInform (We Inform LLC)",
+    "domain": "weinform.org",
+    "optOutUrl": "https://www.weinform.org/optOut/name/landing"
+  },
+  {
+    "company": "Veriforia/Dataveria network",
+    "domain": "wellnut.com",
+    "optOutUrl": "https://wellnut.com/noi/control/privacy"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "westvirginiacourtrecords.us",
+    "optOutUrl": "https://westvirginiacourtrecords.us/optout/"
+  },
+  {
+    "company": "Whitepages",
+    "domain": "whitepages.com",
+    "optOutUrl": "https://www.whitepages.com/suppression-requests"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "wisconsinarrests.org",
+    "optOutUrl": "https://www.wisconsinarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "wisconsincourtrecords.us",
+    "optOutUrl": "https://wisconsincourtrecords.us/optout/"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "wvarrests.org",
+    "optOutUrl": "https://www.wvarrests.org/request-portal"
+  },
+  {
+    "company": "Arrests.org (1337 Services LLC)",
+    "domain": "wyomingarrests.org",
+    "optOutUrl": "https://www.wyomingarrests.org/request-portal"
+  },
+  {
+    "company": "StateRecords.org network",
+    "domain": "wyomingcourtrecords.us",
+    "optOutUrl": "https://wyomingcourtrecords.us/optout/"
+  },
+  {
+    "company": "Wyty",
+    "domain": "wyty.com",
+    "optOutUrl": "https://www.wyty.com/remove/"
+  },
+  {
+    "company": "X-Ray Contact",
+    "domain": "x-ray.contact",
+    "optOutUrl": "https://x-ray.contact/blog/x-ray-contact-privacy-policy-update-account-deletion/"
+  },
+  {
+    "company": "The Yankee Group (people search)",
+    "domain": "yankeegroup.com",
+    "optOutUrl": "https://www.yankeegroup.com/optout/"
+  },
+  {
+    "company": "YellowBook (BeenVerified data)",
+    "domain": "yellowbook.com",
+    "optOutUrl": "https://www.beenverified.com/f/optout/search"
+  },
+  {
+    "company": "YellowPages (YP/Thryv)",
+    "domain": "yellowpages.com",
+    "optOutUrl": "https://www.yellowpages.com/about/ccpa-yp"
+  },
+  {
+    "company": "Yellow Pages Directory Inc.",
+    "domain": "yellowpagesdirectory.com",
+    "optOutUrl": "https://www.yellowpagesdirectory.com/opt_out/"
+  },
+  {
+    "company": "ZabaSearch (PeopleConnect/Intelius)",
+    "domain": "zabasearch.com",
+    "optOutUrl": "https://suppression.peopleconnect.us/"
+  },
+  {
+    "company": "ZipRecruiter, Inc.",
+    "domain": "ziprecruiter.com",
+    "optOutUrl": "https://www.ziprecruiter.com/ccpa-opt-out"
+  },
+  {
+    "company": "Zlookup",
+    "domain": "zlookup.com",
+    "optOutUrl": "https://www.zlookup.com/opt_out"
+  }
+]
