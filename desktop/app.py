@@ -6,6 +6,7 @@ from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from queue import Empty, Queue
 from threading import Thread
+from time import sleep
 import json
 import re
 import webbrowser
@@ -17,8 +18,8 @@ style = ttk.Style(root)
 style.theme_use("clam")
 style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground="#202020", rowheight=26)
 style.map("Treeview", background=[("selected", "#245a81")], foreground=[("selected", "#ffffff")])
-root.title("ClearTrace Desktop v0.5")
-root.geometry("900x650")
+root.title("ClearTrace Desktop v0.6")
+root.geometry("920x720")
 root.minsize(650, 480)
 frame = ttk.Frame(root, padding=18)
 frame.pack(fill="both", expand=True)
@@ -111,7 +112,7 @@ def connect_brave():
 
 def run_brave(query):
     global brave_busy
-    if brave_busy:
+    if brave_busy or batch_busy:
         return
     if not brave_key:
         connect_brave()
@@ -169,6 +170,157 @@ def run_brave(query):
     root.after(100, show_results)
 
 
+BATCH_LIMIT = 10
+searched_brokers = set()
+review_queue = {}
+dismissed_matches = set()
+batch_busy = False
+session_generation = 0
+batch_status = tk.StringVar()
+
+
+def scan_brokers():
+    global batch_busy
+    if batch_busy or brave_busy:
+        return
+    term = seed.get().strip().replace('"', '')
+    if not term:
+        messagebox.showinfo("Batch search", "Enter a public name or username first.", parent=root)
+        return
+
+    candidates = []
+    domains = set()
+    for iid in table.get_children():
+        index = int(iid)
+        domain = DATA[index]["domain"].strip().lower()
+        if domain in domains or (term.casefold(), domain) in searched_brokers:
+            continue
+        if re.fullmatch(r"[a-z0-9.-]+", domain):
+            candidates.append((index, domain))
+            domains.add(domain)
+        if len(candidates) >= BATCH_LIMIT:
+            break
+    if not candidates:
+        messagebox.showinfo("Batch search", "No unsearched brokers in this view for this name.", parent=root)
+        return
+    if not brave_key:
+        connect_brave()
+    if not brave_key or not messagebox.askokcancel(
+        "Search visible brokers",
+        f"Send {len(candidates)} searches for {term!r} to Brave using your API plan?",
+        parent=root,
+    ):
+        return
+
+    batch_busy = True
+    batch_status.set(f"Searching 0 of {len(candidates)} brokers...")
+    updates = Queue()
+    generation = session_generation
+
+    def worker(key):
+        try:
+            for offset, (index, domain) in enumerate(candidates):
+                if offset:
+                    sleep(1)
+                if generation != session_generation:
+                    break
+                query = f'"{term}" site:{domain}'
+                updates.put(("results", index, domain, fetch_brave(key, query)))
+        except HTTPError as exc:
+            updates.put(("error", f"Brave returned HTTP {exc.code}. Completed searches are kept."))
+        except (OSError, ValueError):
+            updates.put(("error", "The Brave request failed. Completed searches are kept."))
+        finally:
+            updates.put(("done",))
+
+    def apply_updates():
+        global batch_busy
+        try:
+            while True:
+                event, *payload = updates.get_nowait()
+                if event == "done":
+                    batch_busy = False
+                    if generation == session_generation:
+                        batch_status.set(f"{len(review_queue)} possible listings ready to review.")
+                    return
+                if generation != session_generation:
+                    continue
+                if event == "error":
+                    messagebox.showerror("Batch search", payload[0], parent=root)
+                    continue
+                index, domain, results = payload
+                for result in results:
+                    if not isinstance(result, dict):
+                        continue
+                    url = result.get("url")
+                    if not isinstance(url, str):
+                        continue
+                    try:
+                        parsed = urlparse(url)
+                        host = parsed.hostname or ""
+                    except ValueError:
+                        continue
+                    if (parsed.scheme != "https" or parsed.username or parsed.password
+                            or (host != domain and not host.endswith("." + domain))):
+                        continue
+                    match = (term.casefold(), domain, url)
+                    if match not in dismissed_matches:
+                        review_queue.setdefault(match, (index, term, result.get("title") or url))
+                searched_brokers.add((term.casefold(), domain))
+                batch_status.set(f"Searching brokers... {len(review_queue)} possible listings queued.")
+        except Empty:
+            root.after(100, apply_updates)
+
+    Thread(target=worker, args=(brave_key,), daemon=True).start()
+    root.after(100, apply_updates)
+
+
+def review_matches():
+    if not review_queue:
+        messagebox.showinfo("Review matches", "There are no possible listings to review.", parent=root)
+        return
+    window = tk.Toplevel(root)
+    window.title("ClearTrace | Review Possible Matches")
+    window.transient(root)
+    window.grab_set()
+    panel = ttk.Frame(window, padding=16)
+    panel.pack(fill="both", expand=True)
+    details = tk.StringVar()
+    ttk.Label(panel, textvariable=details, wraplength=600, justify="left").pack(anchor="w", pady=(0, 12))
+    pending = list(review_queue)
+    current = None
+
+    def advance():
+        nonlocal current
+        while pending:
+            current = pending.pop(0)
+            if current in review_queue:
+                index, term, title = review_queue[current]
+                details.set(f"{DATA[index]['company']}  |  {term}\n{title}\n{current[2]}")
+                return
+        window.destroy()
+
+    def decide(is_match):
+        index, _, _ = review_queue.pop(current)
+        dismissed_matches.add(current)
+        if is_match:
+            if states.get(index, STATES[0]) in STATES[:2]:
+                states[index] = "Match confirmed"
+            refresh()
+            if table.exists(str(index)):
+                table.selection_set(str(index))
+                table.see(str(index))
+            sync()
+        batch_status.set(f"{len(review_queue)} possible listings ready to review.")
+        advance()
+
+    ttk.Button(panel, text="Open listing", command=lambda: open_url(current[2])).pack(side="left", padx=3)
+    ttk.Button(panel, text="That's me", command=lambda: decide(True)).pack(side="left", padx=3)
+    ttk.Button(panel, text="Not me", command=lambda: decide(False)).pack(side="left", padx=3)
+    ttk.Button(panel, text="Skip for now", command=advance).pack(side="left", padx=3)
+    advance()
+
+
 def search():
     i=selected()
     term=seed.get().strip().replace('"','')
@@ -189,7 +341,12 @@ def optout():
     if i is not None:
         open_url(DATA[i]["optOutUrl"])
 def reset():
-    global brave_key
+    global brave_key, session_generation
+    session_generation += 1
+    searched_brokers.clear()
+    review_queue.clear()
+    dismissed_matches.clear()
+    batch_status.set("")
     brave_key = ""
     brave_button_label.set("Connect Brave Key")
     seed.delete(0,"end")
@@ -206,6 +363,9 @@ brave_actions = ttk.Frame(frame)
 brave_actions.pack(fill="x", pady=(0, 8))
 ttk.Button(brave_actions, textvariable=brave_button_label, command=connect_brave).pack(side="left", padx=3)
 ttk.Button(brave_actions, text="Test Brave Search", command=lambda: run_brave("Greenville SC")).pack(side="left", padx=3)
+ttk.Button(brave_actions, text="Search Next 10 Brokers", command=scan_brokers).pack(side="left", padx=3)
+ttk.Button(brave_actions, text="Review Matches", command=review_matches).pack(side="left", padx=3)
+ttk.Label(frame, textvariable=batch_status).pack(anchor="w")
 review=ttk.Frame(frame)
 review.pack(fill="x")
 ttk.Label(review,text="Manual review status:").pack(side="left")
